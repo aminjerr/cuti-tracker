@@ -262,6 +262,16 @@ button.secondary{
   </div>
 
   <div class="card">
+    <h2>Simpan & Pulihkan Data</h2>
+    <div class="row">
+      <button id="exportBtn" type="button">⬇️ Eksport Data (.json)</button>
+      <button id="importBtn" type="button" class="secondary" style="color:var(--text);">⬆️ Import Data</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none;">
+    </div>
+    <div class="hint">Data disimpan automatik dalam peranti/pelayar ini sahaja. Eksport untuk buat salinan, atau pindah ke peranti/pelayar lain melalui Import.</div>
+  </div>
+
+  <div class="card">
     <h2>Ringkasan Baki</h2>
     <div class="tcards">
       <div class="tcard" style="--c:var(--annual)">
@@ -586,6 +596,50 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
   document.getElementById("endDate").value = "";
   document.getElementById("noteInput").value = "";
   document.getElementById("halfDayInput").checked = false;
+});
+
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const stamp = todayStr();
+  const namePart = state.userName ? "-" + state.userName.replace(/[^a-z0-9]+/gi,"_").toLowerCase() : "";
+  a.href = url;
+  a.download = `cuti-2027${namePart}-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("importBtn").addEventListener("click", ()=>{
+  document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    try{
+      const incoming = JSON.parse(ev.target.result);
+      if(typeof incoming !== "object" || incoming===null || !Array.isArray(incoming.entries)){
+        showModal("Fail tidak sah — bukan data Cuti 2027.");
+        return;
+      }
+      state = Object.assign({ userName:"", annBase:18, annCarry:5, sickBase:14, theme:"white-glass", entries: [] }, incoming);
+      if(state.theme !== "midnight") state.theme = "white-glass";
+      save();
+      applyTheme();
+      render();
+      showModal("Data berjaya di-import.");
+    }catch(err){
+      showModal("Gagal baca fail — pastikan ia fail .json eksport dari app ini.");
+    }finally{
+      e.target.value = "";
+    }
+  };
+  reader.readAsText(file);
 });
 
 load();
