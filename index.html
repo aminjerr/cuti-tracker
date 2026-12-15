@@ -1,64 +1,164 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-theme="white-glass">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuti 2027</title>
 <meta name="claude:search" content="Peribadi, offline app rekod & kira baki cuti tahunan 2027: cuti tahunan (18 hari + bawa hadapan 5 hari), cuti sakit (14 hari), dan cuti kecemasan tanpa had. Baki hanya ditolak selepas tarikh cuti berlalu; cuti akan datang dipapar berasingan. Termasuk kalendar tahun 2027 penuh dengan hari cuti ditanda ikut warna jenis cuti. Seperti buku rekod cuti pekerja ringkas.">
 <style>
-:root{
-  --bg:#f5f6f8; --surface:#ffffff; --text:#1a1d23; --muted:#6b7280;
-  --border:#e5e7eb; --accent:#2563eb; --accent-text:#ffffff;
-  --danger:#dc2626; --good:#16a34a; --warn:#d97706; --radius:14px;
-  --annual:#2563eb; --sick:#dc2626; --emer:#7c3aed; --holiday:#16a34a;
+:root,
+:root[data-theme="white-glass"]{
+  --bg:
+    radial-gradient(circle at 12% 10%, rgba(219, 234, 254, 0.92), transparent 48%),
+    radial-gradient(circle at 88% 14%, rgba(237, 233, 254, 0.85), transparent 45%),
+    radial-gradient(circle at 50% 92%, rgba(224, 242, 254, 0.9), transparent 52%),
+    linear-gradient(145deg, #f8fafc 0%, #e9eff8 55%, #f1f5f9 100%);
+  --surface:rgba(255, 255, 255, 0.68);
+  --surface-sub:rgba(255, 255, 255, 0.56);
+  --input-bg:rgba(255, 255, 255, 0.78);
+  --text:#0f172a;
+  --muted:#475569;
+  --border:rgba(255, 255, 255, 0.88);
+  --line:rgba(148, 163, 184, 0.28);
+  --shadow:0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --blur:blur(20px) saturate(170%);
+  --accent:#2563eb;
+  --accent-text:#ffffff;
+  --danger:#dc2626;
+  --good:#16a34a;
+  --warn:#d97706;
+  --radius:16px;
+  --annual:#2563eb;
+  --sick:#dc2626;
+  --emer:#7c3aed;
+  --holiday:#16a34a;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#15171b; --surface:#1e2128; --text:#f0f1f3; --muted:#9aa1ac;
-    --border:#2c3038; --accent:#5b8cff; --accent-text:#0b0e14;
-    --annual:#5b8cff; --sick:#f87171; --emer:#a78bfa; --holiday:#4ade80;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#15171b; --surface:#1e2128; --text:#f0f1f3; --muted:#9aa1ac;
-  --border:#2c3038; --accent:#5b8cff; --accent-text:#0b0e14;
-  --annual:#5b8cff; --sick:#f87171; --emer:#a78bfa; --holiday:#4ade80;
+
+:root[data-theme="midnight"]{
+  --bg:
+    radial-gradient(circle at 15% 10%, rgba(30, 58, 138, 0.24), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(88, 28, 135, 0.18), transparent 45%),
+    linear-gradient(160deg, #050811 0%, #090e1c 55%, #070b14 100%);
+  --surface:rgba(15, 23, 42, 0.84);
+  --surface-sub:rgba(11, 17, 32, 0.85);
+  --input-bg:#0a101f;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --border:rgba(148, 163, 184, 0.16);
+  --line:rgba(148, 163, 184, 0.14);
+  --shadow:0 12px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --blur:blur(12px);
+  --accent:#3b82f6;
+  --accent-text:#ffffff;
+  --danger:#f87171;
+  --good:#4ade80;
+  --warn:#fbbf24;
+  --radius:16px;
+  --annual:#3b82f6;
+  --sick:#ef4444;
+  --emer:#8b5cf6;
+  --holiday:#22c55e;
   color-scheme: dark;
 }
+
 *{box-sizing:border-box;}
-html,body{height:100%;}
+html,body{min-height:100%;}
 body{
-  margin:0; background:var(--bg); color:var(--text);
+  margin:0;
+  background:#f8fafc;
+  background-image:var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
+  transition:color .2s ease, background-color .2s ease;
 }
+:root[data-theme="midnight"] body{background-color:#050811;}
+
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px;}
 h1{font-size:1.3rem;margin:4px 0 2px;}
 .sub{color:var(--muted);font-size:.8rem;margin-bottom:16px;}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px;}
+
+.card{
+  background:var(--surface);
+  backdrop-filter:var(--blur);
+  -webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:16px;
+}
 .card h2{font-size:.95rem;margin:0 0 10px;}
+
 .row{display:flex;gap:10px;flex-wrap:wrap;}
 .field{flex:1;min-width:110px;display:flex;flex-direction:column;gap:4px;}
 label{font-size:.76rem;color:var(--muted);}
+
 input,textarea,select{
-  background:var(--bg);color:var(--text);border:1px solid var(--border);
-  border-radius:10px;padding:9px 10px;font-size:.9rem;width:100%;font-family:inherit;
+  background:var(--input-bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 10px;
+  font-size:.9rem;
+  width:100%;
+  font-family:inherit;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 textarea{resize:vertical;min-height:36px;}
+
 button{
-  background:var(--accent);color:var(--accent-text);border:none;border-radius:10px;
-  padding:10px 16px;font-size:.88rem;font-weight:600;cursor:pointer;
+  background:var(--accent);
+  color:var(--accent-text);
+  border:none;
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:opacity .15s ease, transform .1s ease;
 }
-button.secondary{background:transparent;color:var(--danger);border:1px solid var(--border);padding:5px 9px;font-size:.76rem;font-weight:500;}
+button:hover{opacity:.92;}
+button:active{transform:scale(.99);}
+button.secondary{
+  background:transparent;
+  color:var(--danger);
+  border:1px solid var(--line);
+  padding:5px 9px;
+  font-size:.76rem;
+  font-weight:500;
+}
+
 .tcards{display:flex;gap:10px;flex-wrap:wrap;}
-.tcard{flex:1;min-width:150px;background:var(--bg);border-radius:12px;padding:12px;border-left:4px solid var(--c);}
+.tcard{
+  flex:1;
+  min-width:150px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  border-left:4px solid var(--c);
+}
 .tcard .ttl{font-size:.78rem;font-weight:700;color:var(--c);}
 .tcard .grid{display:flex;justify-content:space-between;margin-top:8px;font-size:.76rem;color:var(--muted);}
 .tcard .grid b{display:block;font-size:1.05rem;color:var(--text);}
-.entry{border-bottom:1px solid var(--border);padding:10px 0;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+
+.entry{
+  border-bottom:1px solid var(--line);
+  padding:10px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:flex-start;
+}
 .entry:last-child{border-bottom:none;}
 .entry .dates{font-weight:600;font-size:.88rem;}
 .entry .note{color:var(--muted);font-size:.76rem;margin-top:2px;}
@@ -66,43 +166,73 @@ button.secondary{background:transparent;color:var(--danger);border:1px solid var
 .status{font-size:.68rem;color:var(--muted);}
 .empty{color:var(--muted);font-size:.85rem;text-align:center;padding:14px 0;}
 .hint{font-size:.7rem;color:var(--muted);margin-top:6px;}
+
 .calyear{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
-.month{background:var(--bg);border-radius:10px;padding:8px;}
+.month{
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:8px;
+}
 .month h3{font-size:.76rem;margin:0 0 6px;text-align:center;}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:.62rem;text-align:center;}
 .mgrid .dow{color:var(--muted);font-weight:600;}
 .mgrid .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;position:relative;}
 .mgrid .day.holiday{box-shadow:inset 0 0 0 2px var(--holiday);cursor:pointer;}
-#modalOverlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;}
+
+#modalOverlay{
+  position:fixed;inset:0;background:rgba(2, 6, 23, 0.55);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;z-index:50;padding:20px;
+}
 #modalOverlay.show{display:flex;}
-#modalBox{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);}
+#modalBox{
+  background:var(--surface);
+  backdrop-filter:var(--blur);
+  -webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:var(--radius);
+  padding:20px;
+  max-width:320px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
 #modalBox p{margin:0 0 14px;font-size:.92rem;line-height:1.4;}
 #modalBox button{width:100%;}
+
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;margin-top:10px;}
 .legend span{display:inline-flex;align-items:center;gap:4px;}
 .dot{width:9px;height:9px;border-radius:50%;}
-body.glass{
-  background:linear-gradient(135deg,#2563eb 0%,#7c3aed 45%,#16a34a 100%);
-  background-attachment:fixed;
+
+.topbar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+.theme-switch{
+  display:inline-flex;
+  padding:3px;
+  gap:3px;
+  border-radius:999px;
+  background:var(--surface);
+  backdrop-filter:var(--blur);
+  -webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
 }
-body.glass .card,body.glass .tcard,body.glass .month,body.glass #modalBox{
-  background:rgba(255,255,255,0.14);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,0.3);
-  box-shadow:0 8px 32px rgba(0,0,0,0.18);
-  color:#fff;
+.theme-btn{
+  background:transparent;
+  color:var(--muted);
+  border:none;
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:.76rem;
+  font-weight:600;
+  cursor:pointer;
 }
-body.glass .sub,body.glass label,body.glass .muted,body.glass .hint,body.glass .note,body.glass .status,body.glass .lbl{color:rgba(255,255,255,0.75);}
-body.glass input,body.glass textarea,body.glass select{
-  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#fff;
+.theme-btn.active{
+  background:var(--accent);
+  color:var(--accent-text);
+  box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent);
 }
-body.glass button:not(.secondary){background:rgba(255,255,255,0.25);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.4);}
-body.glass button.secondary{color:#ffb4b4;border-color:rgba(255,255,255,0.3);}
-body.glass .entry{border-color:rgba(255,255,255,0.2);}
-#themeToggle{background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 12px;font-size:.78rem;font-weight:600;border-radius:999px;}
-body.glass #themeToggle{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.4);color:#fff;}
-.topbar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
 </style>
 </head>
 <body>
@@ -112,7 +242,10 @@ body.glass #themeToggle{background:rgba(255,255,255,0.2);border-color:rgba(255,2
       <h1 id="pageTitle">🗓️ Cuti 2027</h1>
       <div class="sub">Rekod & baki cuti peribadi untuk tahun 2027</div>
     </div>
-    <button id="themeToggle">✨ Glass</button>
+    <div class="theme-switch" role="group" aria-label="Pilih tema">
+      <button type="button" class="theme-btn" data-theme-opt="white-glass">🤍 White Glass</button>
+      <button type="button" class="theme-btn" data-theme-opt="midnight">🌙 Midnight</button>
+    </div>
   </div>
 
   <div class="card">
@@ -219,12 +352,13 @@ const HOLIDAYS_2027 = {
   "2027-12-25": "Hari Krismas"
 };
 
-let state = { userName:"", annBase:18, annCarry:5, sickBase:14, theme:"default", entries: [] };
+let state = { userName:"", annBase:18, annCarry:5, sickBase:14, theme:"white-glass", entries: [] };
 
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(raw) state = Object.assign(state, JSON.parse(raw));
+    if(state.theme !== "midnight") state.theme = "white-glass";
   }catch(e){ console.error("load failed", e); }
 }
 function save(){
@@ -412,13 +546,21 @@ document.getElementById("annBase").addEventListener("change", e=>{ state.annBase
 document.getElementById("annCarry").addEventListener("change", e=>{ state.annCarry = parseFloat(e.target.value)||0; save(); render(); });
 document.getElementById("sickBase").addEventListener("change", e=>{ state.sickBase = parseFloat(e.target.value)||0; save(); render(); });
 document.getElementById("userName").addEventListener("change", e=>{ state.userName = e.target.value.trim(); save(); render(); });
-document.getElementById("themeToggle").addEventListener("click", ()=>{
-  state.theme = state.theme==="glass" ? "default" : "glass";
-  save(); applyTheme();
+
+document.querySelectorAll("[data-theme-opt]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    state.theme = btn.dataset.themeOpt;
+    save();
+    applyTheme();
+  });
 });
+
 function applyTheme(){
-  document.body.classList.toggle("glass", state.theme==="glass");
-  document.getElementById("themeToggle").textContent = state.theme==="glass" ? "✨ Biasa" : "✨ Glass";
+  const theme = state.theme === "midnight" ? "midnight" : "white-glass";
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelectorAll("[data-theme-opt]").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.themeOpt === theme);
+  });
 }
 
 document.getElementById("addBtn").addEventListener("click", ()=>{
