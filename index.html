@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f8fafc" id="themeColorMeta">
 <title>Cuti 2027</title>
 <meta name="claude:search" content="Peribadi, offline app rekod & kira baki cuti tahunan 2027: cuti tahunan (18 hari + bawa hadapan 5 hari), cuti sakit (14 hari), dan cuti kecemasan tanpa had. Baki hanya ditolak selepas tarikh cuti berlalu; cuti akan datang dipapar berasingan. Termasuk kalendar tahun 2027 penuh dengan hari cuti ditanda ikut warna jenis cuti. Seperti buku rekod cuti pekerja ringkas.">
 <style>
@@ -13,9 +16,10 @@
     radial-gradient(circle at 88% 14%, rgba(237, 233, 254, 0.85), transparent 45%),
     radial-gradient(circle at 50% 92%, rgba(224, 242, 254, 0.9), transparent 52%),
     linear-gradient(145deg, #f8fafc 0%, #e9eff8 55%, #f1f5f9 100%);
-  --surface:rgba(255, 255, 255, 0.68);
-  --surface-sub:rgba(255, 255, 255, 0.56);
-  --input-bg:rgba(255, 255, 255, 0.78);
+  --bg-solid:#f8fafc;
+  --surface:rgba(255, 255, 255, 0.72);
+  --surface-sub:rgba(255, 255, 255, 0.58);
+  --input-bg:rgba(255, 255, 255, 0.84);
   --text:#0f172a;
   --muted:#475569;
   --border:rgba(255, 255, 255, 0.88);
@@ -40,8 +44,9 @@
     radial-gradient(circle at 15% 10%, rgba(30, 58, 138, 0.24), transparent 45%),
     radial-gradient(circle at 85% 15%, rgba(88, 28, 135, 0.18), transparent 45%),
     linear-gradient(160deg, #050811 0%, #090e1c 55%, #070b14 100%);
-  --surface:rgba(15, 23, 42, 0.84);
-  --surface-sub:rgba(11, 17, 32, 0.85);
+  --bg-solid:#050811;
+  --surface:rgba(15, 23, 42, 0.86);
+  --surface-sub:rgba(11, 17, 32, 0.88);
   --input-bg:#0a101f;
   --text:#f1f5f9;
   --muted:#94a3b8;
@@ -62,24 +67,36 @@
   color-scheme: dark;
 }
 
-*{box-sizing:border-box;}
-html,body{min-height:100%;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;overflow-x:hidden;}
 body{
   margin:0;
-  background:#f8fafc;
-  background-image:var(--bg);
-  background-attachment:fixed;
+  background-color:var(--bg-solid);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
   transition:color .2s ease, background-color .2s ease;
 }
-:root[data-theme="midnight"] body{background-color:#050811;}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:var(--bg-solid);
+  background-image:var(--bg);
+}
 
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px;}
+.wrap{
+  max-width:720px;
+  margin:0 auto;
+  padding:
+    calc(18px + env(safe-area-inset-top, 0px))
+    calc(16px + env(safe-area-inset-right, 0px))
+    calc(40px + env(safe-area-inset-bottom, 0px))
+    calc(16px + env(safe-area-inset-left, 0px));
+}
 h1{font-size:1.3rem;margin:4px 0 2px;}
-.sub{color:var(--muted);font-size:.8rem;margin-bottom:16px;}
+.sub{color:var(--muted);font-size:.8rem;margin-bottom:14px;}
 
 .card{
   background:var(--surface);
@@ -89,9 +106,36 @@ h1{font-size:1.3rem;margin:4px 0 2px;}
   box-shadow:var(--shadow);
   border-radius:var(--radius);
   padding:16px;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 .card h2{font-size:.95rem;margin:0 0 10px;}
+
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.card-head h2{margin:0;}
+.card.collapsed .card-head{margin-bottom:0;}
+.card.collapsed .card-body{display:none;}
+
+.collapse-btn{
+  background:var(--surface-sub);
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:.74rem;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:32px;
+  touch-action:manipulation;
+}
 
 .row{display:flex;gap:10px;flex-wrap:wrap;}
 .field{flex:1;min-width:110px;display:flex;flex-direction:column;gap:4px;}
@@ -102,28 +146,33 @@ input,textarea,select{
   color:var(--text);
   border:1px solid var(--line);
   border-radius:10px;
-  padding:9px 10px;
-  font-size:.9rem;
+  padding:10px 11px;
+  font-size:.92rem;
   width:100%;
+  min-height:42px;
   font-family:inherit;
   outline:none;
-  transition:border-color .15s ease, box-shadow .15s ease;
+  touch-action:manipulation;
+  transition:border-color .15s ease, box-shadow .15s ease, opacity .15s ease;
 }
+input:disabled{opacity:.55;cursor:not-allowed;}
 input:focus,textarea:focus,select:focus{
   border-color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
-textarea{resize:vertical;min-height:36px;}
+textarea{resize:vertical;min-height:42px;}
 
 button{
   background:var(--accent);
   color:var(--accent-text);
   border:none;
   border-radius:10px;
-  padding:10px 16px;
-  font-size:.88rem;
+  padding:11px 16px;
+  min-height:42px;
+  font-size:.9rem;
   font-weight:600;
   cursor:pointer;
+  touch-action:manipulation;
   transition:opacity .15s ease, transform .1s ease;
 }
 button:hover{opacity:.92;}
@@ -132,9 +181,46 @@ button.secondary{
   background:transparent;
   color:var(--danger);
   border:1px solid var(--line);
-  padding:5px 9px;
-  font-size:.76rem;
+  padding:6px 11px;
+  min-height:34px;
+  font-size:.78rem;
   font-weight:500;
+}
+button.ghost{
+  background:var(--surface-sub);
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:6px 12px;
+  min-height:36px;
+  font-size:.82rem;
+  font-weight:600;
+}
+
+.check-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  min-width:150px;
+  min-height:42px;
+  padding:6px 10px;
+  border-radius:10px;
+  background:var(--surface-sub);
+  border:1px solid var(--line);
+  font-size:.88rem;
+  color:var(--text);
+  cursor:pointer;
+  user-select:none;
+  touch-action:manipulation;
+}
+.check-row input[type="checkbox"]{
+  width:20px;
+  height:20px;
+  min-height:20px;
+  margin:0;
+  padding:0;
+  accent-color:var(--accent);
+  flex:0 0 auto;
 }
 
 .tcards{display:flex;gap:10px;flex-wrap:wrap;}
@@ -148,37 +234,78 @@ button.secondary{
   border-left:4px solid var(--c);
 }
 .tcard .ttl{font-size:.78rem;font-weight:700;color:var(--c);}
-.tcard .grid{display:flex;justify-content:space-between;margin-top:8px;font-size:.76rem;color:var(--muted);}
-.tcard .grid b{display:block;font-size:1.05rem;color:var(--text);}
+.tcard .grid{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:.76rem;color:var(--muted);}
+.tcard .grid b{display:block;font-size:1.1rem;color:var(--text);margin-top:2px;}
 
 .entry{
   border-bottom:1px solid var(--line);
-  padding:10px 0;
+  padding:12px 0;
   display:flex;
   justify-content:space-between;
-  gap:8px;
+  gap:10px;
   align-items:flex-start;
 }
 .entry:last-child{border-bottom:none;}
-.entry .dates{font-weight:600;font-size:.88rem;}
-.entry .note{color:var(--muted);font-size:.76rem;margin-top:2px;}
-.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:.68rem;font-weight:700;color:#fff;margin-right:6px;}
-.status{font-size:.68rem;color:var(--muted);}
-.empty{color:var(--muted);font-size:.85rem;text-align:center;padding:14px 0;}
-.hint{font-size:.7rem;color:var(--muted);margin-top:6px;}
+.entry .dates{font-weight:600;font-size:.9rem;margin-top:4px;}
+.entry .note{color:var(--muted);font-size:.78rem;margin-top:3px;word-break:break-word;}
+.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.7rem;font-weight:700;color:#fff;}
+.status{font-size:.72rem;color:var(--muted);margin-top:3px;}
+.empty{color:var(--muted);font-size:.85rem;text-align:center;padding:16px 0;}
+.hint{font-size:.72rem;color:var(--muted);margin-top:8px;line-height:1.4;}
 
 .calyear{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.calyear.single-month{grid-template-columns:1fr;}
 .month{
   background:var(--surface-sub);
   border:1px solid var(--border);
   border-radius:12px;
   padding:8px;
 }
-.month h3{font-size:.76rem;margin:0 0 6px;text-align:center;}
-.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:.62rem;text-align:center;}
-.mgrid .dow{color:var(--muted);font-weight:600;}
-.mgrid .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;position:relative;}
-.mgrid .day.holiday{box-shadow:inset 0 0 0 2px var(--holiday);cursor:pointer;}
+.month h3{font-size:.78rem;margin:0 0 6px;text-align:center;cursor:pointer;}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:.66rem;text-align:center;}
+.mgrid .dow{color:var(--muted);font-weight:600;padding:2px 0;}
+.mgrid .day{
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  position:relative;
+  user-select:none;
+}
+.mgrid .day.holiday{box-shadow:inset 0 0 0 2px var(--holiday);cursor:pointer;font-weight:700;}
+.mgrid .day.has-leave{cursor:pointer;}
+
+.cal-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.cal-nav-title{font-weight:700;font-size:.96rem;text-align:center;flex:1;}
+.cal-nav button{min-width:42px;min-height:38px;padding:6px 12px;}
+
+.calyear.single-month .month{padding:12px;}
+.calyear.single-month .month h3{display:none;}
+.calyear.single-month .mgrid{gap:5px;font-size:.88rem;}
+.calyear.single-month .mgrid .day{min-height:40px;border-radius:10px;}
+
+.month-agenda{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:.8rem;
+}
+.agenda-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--text);
+}
 
 #modalOverlay{
   position:fixed;inset:0;background:rgba(2, 6, 23, 0.55);
@@ -194,20 +321,23 @@ button.secondary{
   color:var(--text);
   border-radius:var(--radius);
   padding:20px;
-  max-width:320px;
+  max-width:340px;
   width:100%;
   text-align:center;
   box-shadow:0 16px 40px rgba(0,0,0,.28);
 }
-#modalBox p{margin:0 0 14px;font-size:.92rem;line-height:1.4;}
-#modalBox button{width:100%;}
+#modalBox p{margin:0 0 16px;font-size:.94rem;line-height:1.45;white-space:pre-line;}
+.modal-actions{display:flex;gap:8px;}
+.modal-actions button{flex:1;}
+.modal-actions .btn-danger{background:var(--danger);color:#fff;}
 
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;margin-top:10px;}
-.legend span{display:inline-flex;align-items:center;gap:4px;}
-.dot{width:9px;height:9px;border-radius:50%;}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;margin-top:10px;}
+.legend span{display:inline-flex;align-items:center;gap:5px;}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
 
-.topbar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
-.theme-switch{
+.topbar2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+.topbar-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill-switch{
   display:inline-flex;
   padding:3px;
   gap:3px;
@@ -218,20 +348,44 @@ button.secondary{
   border:1px solid var(--border);
   box-shadow:var(--shadow);
 }
-.theme-btn{
+.pill-btn{
   background:transparent;
   color:var(--muted);
   border:none;
   border-radius:999px;
   padding:6px 12px;
+  min-height:34px;
   font-size:.76rem;
   font-weight:600;
   cursor:pointer;
+  touch-action:manipulation;
 }
-.theme-btn.active{
+.pill-btn.active{
   background:var(--accent);
   color:var(--accent-text);
   box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+@media (max-width: 540px){
+  .wrap{
+    padding:
+      calc(14px + env(safe-area-inset-top, 0px))
+      calc(12px + env(safe-area-inset-right, 0px))
+      calc(30px + env(safe-area-inset-bottom, 0px))
+      calc(12px + env(safe-area-inset-left, 0px));
+  }
+  .card{padding:14px;}
+  .topbar-controls{width:100%;justify-content:space-between;}
+  .pill-btn{min-height:38px;padding:7px 12px;}
+  input,textarea,select{font-size:16px;}
+  .tcard{min-width:100%;}
+  .tcard .grid.grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .tcard .grid.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .field.date-field{flex:1 1 calc(50% - 5px);min-width:130px;}
+  .field.full-mobile{flex:1 1 100%;}
+  #addBtn{width:100%;min-height:46px;font-size:.95rem;}
+  button.secondary{min-height:38px;padding:7px 12px;}
+  .mgrid .day{min-height:24px;font-size:.7rem;}
 }
 </style>
 </head>
@@ -240,125 +394,326 @@ button.secondary{
   <div class="topbar2">
     <div>
       <h1 id="pageTitle">🗓️ Cuti 2027</h1>
-      <div class="sub">Rekod & baki cuti peribadi untuk tahun 2027</div>
+      <div class="sub" data-i18n="subtitle">Rekod & baki cuti peribadi untuk tahun 2027</div>
     </div>
-    <div class="theme-switch" role="group" aria-label="Pilih tema">
-      <button type="button" class="theme-btn" data-theme-opt="white-glass">🤍 White Glass</button>
-      <button type="button" class="theme-btn" data-theme-opt="midnight">🌙 Midnight</button>
+    <div class="topbar-controls">
+      <div class="pill-switch" id="langSwitch" role="group" aria-label="Pilih bahasa">
+        <button type="button" class="pill-btn" data-lang-opt="ms">BM</button>
+        <button type="button" class="pill-btn" data-lang-opt="en">EN</button>
+      </div>
+      <div class="pill-switch" id="themeSwitch" role="group" aria-label="Pilih tema">
+        <button type="button" class="pill-btn" data-theme-opt="white-glass">🤍 White Glass</button>
+        <button type="button" class="pill-btn" data-theme-opt="midnight">🌙 Midnight</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="settingsCard">
+    <div class="card-head">
+      <h2 data-i18n="settingsTitle">Tetapan Kelayakan</h2>
+      <button type="button" class="collapse-btn" id="toggleSettingsBtn" aria-expanded="true"></button>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="field full-mobile"><label data-i18n="nameLabel">Nama</label><input type="text" id="userName" placeholder="Nama anda"></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <div class="field"><label data-i18n="annBaseLabel">Cuti Tahunan (hari)</label><input type="number" id="annBase" min="0" inputmode="decimal"></div>
+        <div class="field"><label data-i18n="annCarryLabel">Bawa Hadapan (hari)</label><input type="number" id="annCarry" min="0" inputmode="decimal"></div>
+        <div class="field"><label data-i18n="sickBaseLabel">Cuti Sakit (hari)</label><input type="number" id="sickBase" min="0" inputmode="decimal"></div>
+      </div>
+      <div class="hint" data-i18n="settingsHint">Cuti kecemasan tiada had ditetapkan — hanya direkod.</div>
     </div>
   </div>
 
   <div class="card">
-    <h2>Tetapan Kelayakan</h2>
-    <div class="row">
-      <div class="field"><label>Nama</label><input type="text" id="userName" placeholder="Nama anda"></div>
-    </div>
-    <div class="row" style="margin-top:10px;">
-      <div class="field"><label>Cuti Tahunan (hari)</label><input type="number" id="annBase" min="0"></div>
-      <div class="field"><label>Bawa Hadapan (hari)</label><input type="number" id="annCarry" min="0"></div>
-      <div class="field"><label>Cuti Sakit (hari)</label><input type="number" id="sickBase" min="0"></div>
-    </div>
-    <div class="hint">Cuti kecemasan tiada had ditetapkan — hanya direkod.</div>
-  </div>
-
-  <div class="card">
-    <h2>Ringkasan Baki</h2>
+    <h2 data-i18n="summaryTitle">Ringkasan Baki</h2>
     <div class="tcards">
       <div class="tcard" style="--c:var(--annual)">
-        <div class="ttl">CUTI TAHUNAN (termasuk kecemasan)</div>
-        <div class="grid"><div>Kelayakan<b id="annTotal">0</b></div><div>Guna Tahunan<b id="annUsedTahunan">0</b></div><div>Guna Kecemasan<b id="annUsedEmer">0</b></div><div>Baki<b id="annLeft">0</b></div></div>
+        <div class="ttl" data-i18n="annualCardTitle">CUTI TAHUNAN (termasuk kecemasan)</div>
+        <div class="grid grid-4">
+          <div><span data-i18n="entitlement">Kelayakan</span><b id="annTotal">0</b></div>
+          <div><span data-i18n="usedAnnual">Guna Tahunan</span><b id="annUsedTahunan">0</b></div>
+          <div><span data-i18n="usedEmergency">Guna Kecemasan</span><b id="annUsedEmer">0</b></div>
+          <div><span data-i18n="balance">Baki</span><b id="annLeft">0</b></div>
+        </div>
       </div>
       <div class="tcard" style="--c:var(--sick)">
-        <div class="ttl">CUTI SAKIT</div>
-        <div class="grid"><div>Kelayakan<b id="sickTotal">0</b></div><div>Diguna<b id="sickUsed">0</b></div><div>Baki<b id="sickLeft">0</b></div></div>
+        <div class="ttl" data-i18n="sickCardTitle">CUTI SAKIT</div>
+        <div class="grid grid-3">
+          <div><span data-i18n="entitlement">Kelayakan</span><b id="sickTotal">0</b></div>
+          <div><span data-i18n="used">Diguna</span><b id="sickUsed">0</b></div>
+          <div><span data-i18n="balance">Baki</span><b id="sickLeft">0</b></div>
+        </div>
       </div>
     </div>
-    <div class="hint">Cuti kecemasan ditolak daripada baki cuti tahunan yang sama, tetapi direkod dalam kategorinya sendiri.</div>
+    <div class="hint" data-i18n="summaryHint">Cuti kecemasan ditolak daripada baki cuti tahunan yang sama, tetapi direkod dalam kategorinya sendiri.</div>
     <div class="hint" id="upcomingHint"></div>
   </div>
 
   <div class="card">
-    <h2>Mohon / Rekod Cuti</h2>
+    <h2 data-i18n="applyTitle">Mohon / Rekod Cuti</h2>
     <div class="row">
-      <div class="field">
-        <label>Jenis Cuti</label>
+      <div class="field full-mobile">
+        <label data-i18n="leaveTypeLabel">Jenis Cuti</label>
         <select id="typeInput">
-          <option value="tahunan">Cuti Tahunan</option>
-          <option value="sakit">Cuti Sakit</option>
-          <option value="kecemasan">Cuti Kecemasan</option>
+          <option value="tahunan" data-i18n="typeAnnual">Cuti Tahunan</option>
+          <option value="sakit" data-i18n="typeSick">Cuti Sakit</option>
+          <option value="kecemasan" data-i18n="typeEmergency">Cuti Kecemasan</option>
         </select>
       </div>
-      <div class="field"><label>Tarikh Mula</label><input type="date" id="startDate" min="2027-01-01" max="2027-12-31"></div>
-      <div class="field"><label>Tarikh Akhir</label><input type="date" id="endDate" min="2027-01-01" max="2027-12-31"></div>
+      <div class="field date-field"><label data-i18n="startDateLabel">Tarikh Mula</label><input type="date" id="startDate" min="2027-01-01" max="2027-12-31"></div>
+      <div class="field date-field"><label data-i18n="endDateLabel">Tarikh Akhir</label><input type="date" id="endDate" min="2027-01-01" max="2027-12-31"></div>
     </div>
     <div class="row" style="margin-top:10px;align-items:center;">
-      <label style="display:flex;align-items:center;gap:6px;flex:1;min-width:140px;font-size:.85rem;color:var(--text);"><input type="checkbox" id="halfDayInput" style="width:auto;"> Separuh Hari</label>
-      <div class="field"><label>Catatan (pilihan)</label><textarea id="noteInput" placeholder="cth: Balik kampung"></textarea></div>
+      <label class="check-row">
+        <input type="checkbox" id="halfDayInput">
+        <span data-i18n="halfDayLabel">Separuh Hari</span>
+      </label>
+      <div class="field full-mobile"><label data-i18n="noteLabel">Catatan (pilihan)</label><textarea id="noteInput" rows="1" placeholder="cth: Balik kampung"></textarea></div>
     </div>
-    <div class="hint">Hari Sabtu & Ahad tidak dikira. Separuh hari hanya untuk satu tarikh (0.5 hari). Baki hanya ditolak selepas tarikh cuti itu berlalu.</div>
-    <div style="margin-top:12px;"><button id="addBtn">+ Tambah Rekod</button></div>
+    <div class="hint" data-i18n="applyHint">Hari Sabtu & Ahad tidak dikira. Separuh hari hanya untuk satu tarikh (0.5 hari). Baki hanya ditolak selepas tarikh cuti itu berlalu.</div>
+    <div style="margin-top:12px;"><button id="addBtn" data-i18n="addBtn">+ Tambah Rekod</button></div>
   </div>
 
   <div class="card">
-    <h2>Senarai Rekod</h2>
+    <h2 data-i18n="listTitle">Senarai Rekod</h2>
     <div id="list"></div>
   </div>
 
   <div class="card">
-    <h2>Kalendar 2027</h2>
-    <div class="calyear" id="calyear"></div>
-    <div class="legend">
-      <span><span class="dot" style="background:var(--annual)"></span>Tahunan</span>
-      <span><span class="dot" style="background:var(--sick)"></span>Sakit</span>
-      <span><span class="dot" style="background:var(--emer)"></span>Kecemasan</span>
-      <span><span class="dot" style="background:var(--holiday)"></span>Cuti Umum (Selangor)</span>
+    <div class="card-head">
+      <h2 data-i18n="calendarTitle">Kalendar 2027</h2>
+      <div class="pill-switch" id="calViewSwitch" role="group">
+        <button type="button" class="pill-btn" data-calview="all" data-i18n="calViewAll">Semua</button>
+        <button type="button" class="pill-btn" data-calview="month" data-i18n="calViewMonth">Bulan</button>
+      </div>
     </div>
-    <div class="hint">Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.</div>
+    <div class="cal-nav" id="calNav" style="display:none;">
+      <button type="button" class="ghost" id="prevMonthBtn">‹</button>
+      <div class="cal-nav-title" id="calNavTitle"></div>
+      <button type="button" class="ghost" id="nextMonthBtn">›</button>
+    </div>
+    <div class="calyear" id="calyear"></div>
+    <div class="month-agenda" id="monthAgenda" style="display:none;"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--annual)"></span><span data-i18n="legendAnnual">Tahunan</span></span>
+      <span><span class="dot" style="background:var(--sick)"></span><span data-i18n="legendSick">Sakit</span></span>
+      <span><span class="dot" style="background:var(--emer)"></span><span data-i18n="legendEmergency">Kecemasan</span></span>
+      <span><span class="dot" style="background:var(--holiday)"></span><span data-i18n="legendHoliday">Cuti Umum (Selangor)</span></span>
+    </div>
+    <div class="hint" data-i18n="calendarHint">Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.</div>
   </div>
 </div>
 
 <div id="modalOverlay">
   <div id="modalBox">
     <p id="modalText"></p>
-    <button id="modalCloseBtn">OK</button>
+    <div class="modal-actions">
+      <button type="button" id="modalCloseBtn">OK</button>
+      <button type="button" id="modalConfirmBtn" class="btn-danger" style="display:none;">Padam</button>
+    </div>
   </div>
 </div>
 
 <script>
 const KEY = "cuti_data_2027_v1";
 const YEAR = 2027;
-const TYPE_LABEL = {tahunan:"Cuti Tahunan", sakit:"Cuti Sakit", kecemasan:"Cuti Kecemasan"};
 const TYPE_VAR = {tahunan:"--annual", sakit:"--sick", kecemasan:"--emer"};
+
+const I18N = {
+  ms: {
+    docTitle: "Cuti 2027",
+    pageTitle: "🗓️ Cuti 2027",
+    subtitle: "Rekod & baki cuti peribadi untuk tahun 2027",
+    langAria: "Pilih bahasa",
+    themeAria: "Pilih tema",
+    settingsTitle: "Tetapan Kelayakan",
+    settingsSummary: (a, c, s) => `Tahunan ${a}+${c} • Sakit ${s}`,
+    settingsToggleShow: "Buka",
+    settingsToggleHide: "Tutup",
+    nameLabel: "Nama",
+    namePlaceholder: "Nama anda",
+    annBaseLabel: "Cuti Tahunan (hari)",
+    annCarryLabel: "Bawa Hadapan (hari)",
+    sickBaseLabel: "Cuti Sakit (hari)",
+    settingsHint: "Cuti kecemasan tiada had ditetapkan — hanya direkod.",
+    summaryTitle: "Ringkasan Baki",
+    annualCardTitle: "CUTI TAHUNAN (termasuk kecemasan)",
+    sickCardTitle: "CUTI SAKIT",
+    entitlement: "Kelayakan",
+    usedAnnual: "Guna Tahunan",
+    usedEmergency: "Guna Kecemasan",
+    used: "Diguna",
+    balance: "Baki",
+    summaryHint: "Cuti kecemasan ditolak daripada baki cuti tahunan yang sama, tetapi direkod dalam kategorinya sendiri.",
+    upcomingPrefix: "Akan datang (belum ditolak dari baki): ",
+    upcomingAnnualPart: n => `${n} hari tahunan/kecemasan`,
+    upcomingSickPart: n => `${n} hari sakit`,
+    applyTitle: "Mohon / Rekod Cuti",
+    leaveTypeLabel: "Jenis Cuti",
+    typeAnnual: "Cuti Tahunan",
+    typeSick: "Cuti Sakit",
+    typeEmergency: "Cuti Kecemasan",
+    startDateLabel: "Tarikh Mula",
+    endDateLabel: "Tarikh Akhir",
+    halfDayLabel: "Separuh Hari",
+    noteLabel: "Catatan (pilihan)",
+    notePlaceholder: "cth: Balik kampung",
+    applyHint: "Hari Sabtu & Ahad tidak dikira. Separuh hari hanya untuk satu tarikh (0.5 hari). Baki hanya ditolak selepas tarikh cuti itu berlalu.",
+    addBtn: "+ Tambah Rekod",
+    listTitle: "Senarai Rekod",
+    emptyList: "Belum ada rekod cuti.",
+    statusPassed: "Selesai — baki ditolak",
+    statusUpcoming: "Akan datang",
+    daysBadge: n => `${n} hari`,
+    deleteBtn: "Padam",
+    confirmDelete: "Padam rekod cuti ini?",
+    cancelBtn: "Batal",
+    okBtn: "OK",
+    calendarTitle: "Kalendar 2027",
+    calViewAria: "Mod paparan kalendar",
+    calViewAll: "Semua",
+    calViewMonth: "Bulan",
+    prevMonthAria: "Bulan sebelumnya",
+    nextMonthAria: "Bulan seterusnya",
+    noMonthEvents: "Tiada cuti umum atau rekod cuti pada bulan ini.",
+    months: ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"],
+    monthsFull: ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],
+    dows: ["A","I","S","R","K","J","S"],
+    legendAnnual: "Tahunan",
+    legendSick: "Sakit",
+    legendEmergency: "Kecemasan",
+    legendHoliday: "Cuti Umum (Selangor)",
+    calendarHint: "Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.",
+    errNoStart: "Sila isi tarikh mula.",
+    errHalfWeekend: "Tarikh separuh hari jatuh pada hujung minggu.",
+    errInvalidRange: "Julat tarikh tidak sah atau semuanya hujung minggu.",
+    locale: "ms-MY",
+    typeLabels: {tahunan:"Cuti Tahunan", sakit:"Cuti Sakit", kecemasan:"Cuti Kecemasan"}
+  },
+  en: {
+    docTitle: "Leave 2027",
+    pageTitle: "🗓️ Leave 2027",
+    subtitle: "Personal leave records & balance for 2027",
+    langAria: "Choose language",
+    themeAria: "Choose theme",
+    settingsTitle: "Entitlement Settings",
+    settingsSummary: (a, c, s) => `Annual ${a}+${c} • Sick ${s}`,
+    settingsToggleShow: "Show",
+    settingsToggleHide: "Hide",
+    nameLabel: "Name",
+    namePlaceholder: "Your name",
+    annBaseLabel: "Annual Leave (days)",
+    annCarryLabel: "Carry Forward (days)",
+    sickBaseLabel: "Sick Leave (days)",
+    settingsHint: "Emergency leave has no fixed limit — recorded only.",
+    summaryTitle: "Balance Summary",
+    annualCardTitle: "ANNUAL LEAVE (incl. emergency)",
+    sickCardTitle: "SICK LEAVE",
+    entitlement: "Entitlement",
+    usedAnnual: "Used Annual",
+    usedEmergency: "Used Emergency",
+    used: "Used",
+    balance: "Balance",
+    summaryHint: "Emergency leave is deducted from the same annual leave balance, while tracked in its own category.",
+    upcomingPrefix: "Upcoming (not yet deducted from balance): ",
+    upcomingAnnualPart: n => `${n} annual/emergency ${n <= 1 ? "day" : "days"}`,
+    upcomingSickPart: n => `${n} sick ${n <= 1 ? "day" : "days"}`,
+    applyTitle: "Apply / Record Leave",
+    leaveTypeLabel: "Leave Type",
+    typeAnnual: "Annual Leave",
+    typeSick: "Sick Leave",
+    typeEmergency: "Emergency Leave",
+    startDateLabel: "Start Date",
+    endDateLabel: "End Date",
+    halfDayLabel: "Half Day",
+    noteLabel: "Notes (optional)",
+    notePlaceholder: "e.g. Family trip",
+    applyHint: "Saturdays & Sundays are excluded. Half day applies to a single date (0.5 day). Balance is only deducted after the leave date has passed.",
+    addBtn: "+ Add Record",
+    listTitle: "Leave Records",
+    emptyList: "No leave records yet.",
+    statusPassed: "Completed — deducted from balance",
+    statusUpcoming: "Upcoming",
+    daysBadge: n => `${n} ${n <= 1 ? "day" : "days"}`,
+    deleteBtn: "Delete",
+    confirmDelete: "Delete this leave record?",
+    cancelBtn: "Cancel",
+    okBtn: "OK",
+    calendarTitle: "2027 Calendar",
+    calViewAria: "Calendar view mode",
+    calViewAll: "All",
+    calViewMonth: "Month",
+    prevMonthAria: "Previous month",
+    nextMonthAria: "Next month",
+    noMonthEvents: "No public holidays or leave records this month.",
+    months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    monthsFull: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+    dows: ["S","M","T","W","T","F","S"],
+    legendAnnual: "Annual",
+    legendSick: "Sick",
+    legendEmergency: "Emergency",
+    legendHoliday: "Public Holiday (Selangor)",
+    calendarHint: "2027 Federal & Selangor public holidays. Replacement holidays for dates falling on Sunday/Friday are not calculated automatically — please check the official state gazette.",
+    errNoStart: "Please enter a start date.",
+    errHalfWeekend: "The half-day date falls on a weekend.",
+    errInvalidRange: "Invalid date range or all selected dates are weekends.",
+    locale: "en-MY",
+    typeLabels: {tahunan:"Annual Leave", sakit:"Sick Leave", kecemasan:"Emergency Leave"}
+  }
+};
 
 // Cuti umum Persekutuan & Selangor 2027 (sumber: Jabatan Perdana Menteri / FMM, Ogos 2026)
 const HOLIDAYS_2027 = {
-  "2027-01-01": "Tahun Baharu",
-  "2027-01-22": "Thaipusam",
-  "2027-02-06": "Tahun Baharu Cina",
-  "2027-02-07": "Tahun Baharu Cina (Hari Ke-2)",
-  "2027-02-24": "Nuzul Al-Quran",
-  "2027-03-10": "Hari Raya Aidilfitri",
-  "2027-03-11": "Hari Raya Aidilfitri (Hari Ke-2)",
-  "2027-05-01": "Hari Pekerja",
-  "2027-05-17": "Hari Raya Aidiladha",
-  "2027-05-20": "Hari Wesak",
-  "2027-06-06": "Awal Muharam",
-  "2027-06-07": "Hari Keputeraan Yang di-Pertuan Agong",
-  "2027-08-15": "Maulidur Rasul",
-  "2027-08-31": "Hari Kebangsaan",
-  "2027-09-16": "Hari Malaysia",
-  "2027-10-28": "Deepavali",
-  "2027-12-11": "Hari Keputeraan Sultan Selangor",
-  "2027-12-25": "Hari Krismas"
+  "2027-01-01": {ms:"Tahun Baharu", en:"New Year's Day"},
+  "2027-01-22": {ms:"Thaipusam", en:"Thaipusam"},
+  "2027-02-06": {ms:"Tahun Baharu Cina", en:"Chinese New Year"},
+  "2027-02-07": {ms:"Tahun Baharu Cina (Hari Ke-2)", en:"Chinese New Year (Day 2)"},
+  "2027-02-24": {ms:"Nuzul Al-Quran", en:"Nuzul Al-Quran"},
+  "2027-03-10": {ms:"Hari Raya Aidilfitri", en:"Hari Raya Aidilfitri"},
+  "2027-03-11": {ms:"Hari Raya Aidilfitri (Hari Ke-2)", en:"Hari Raya Aidilfitri (Day 2)"},
+  "2027-05-01": {ms:"Hari Pekerja", en:"Labour Day"},
+  "2027-05-17": {ms:"Hari Raya Aidiladha", en:"Hari Raya Aidiladha"},
+  "2027-05-20": {ms:"Hari Wesak", en:"Wesak Day"},
+  "2027-06-06": {ms:"Awal Muharam", en:"Awal Muharam"},
+  "2027-06-07": {ms:"Hari Keputeraan Yang di-Pertuan Agong", en:"Yang di-Pertuan Agong's Birthday"},
+  "2027-08-15": {ms:"Maulidur Rasul", en:"Maulidur Rasul"},
+  "2027-08-31": {ms:"Hari Kebangsaan", en:"National Day"},
+  "2027-09-16": {ms:"Hari Malaysia", en:"Malaysia Day"},
+  "2027-10-28": {ms:"Deepavali", en:"Deepavali"},
+  "2027-12-11": {ms:"Hari Keputeraan Sultan Selangor", en:"Sultan of Selangor's Birthday"},
+  "2027-12-25": {ms:"Hari Krismas", en:"Christmas Day"}
 };
 
-let state = { userName:"", annBase:18, annCarry:5, sickBase:14, theme:"white-glass", entries: [] };
+let state = {
+  userName:"",
+  annBase:18,
+  annCarry:5,
+  sickBase:14,
+  theme:"white-glass",
+  lang:"ms",
+  settingsCollapsed:false,
+  calView:"all",
+  calMonth: new Date().getFullYear() === YEAR ? new Date().getMonth() : 0,
+  entries: []
+};
+
+let pendingModalAction = null;
+
+function t(){
+  return I18N[state.lang === "en" ? "en" : "ms"];
+}
 
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(raw) state = Object.assign(state, JSON.parse(raw));
     if(state.theme !== "midnight") state.theme = "white-glass";
+    if(state.lang !== "en") state.lang = "ms";
+    if(state.calView !== "month") state.calView = "all";
+    if(typeof state.calMonth !== "number" || state.calMonth < 0 || state.calMonth > 11) state.calMonth = 0;
+    state.settingsCollapsed = Boolean(state.settingsCollapsed);
   }catch(e){ console.error("load failed", e); }
 }
 function save(){
@@ -398,7 +753,7 @@ function datesInRange(startStr, endStr){
 
 function fmtDate(s){
   const d = new Date(s+"T00:00:00");
-  return d.toLocaleDateString("ms-MY",{day:"2-digit",month:"short",year:"numeric"});
+  return d.toLocaleDateString(t().locale,{day:"2-digit",month:"short",year:"numeric"});
 }
 
 function escapeHtml(s){
@@ -425,12 +780,48 @@ function computeTotals(){
   return totals;
 }
 
+function applyLang(){
+  const lang = state.lang === "en" ? "en" : "ms";
+  const tr = t();
+  document.documentElement.setAttribute("lang", lang);
+  document.title = tr.docTitle;
+
+  document.querySelectorAll("[data-lang-opt]").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.langOpt === lang);
+  });
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+    if(typeof tr[key] === "string") el.textContent = tr[key];
+  });
+
+  document.getElementById("langSwitch").setAttribute("aria-label", tr.langAria);
+  document.getElementById("themeSwitch").setAttribute("aria-label", tr.themeAria);
+  document.getElementById("calViewSwitch").setAttribute("aria-label", tr.calViewAria);
+  document.getElementById("prevMonthBtn").setAttribute("aria-label", tr.prevMonthAria);
+  document.getElementById("nextMonthBtn").setAttribute("aria-label", tr.nextMonthAria);
+  document.getElementById("userName").placeholder = tr.namePlaceholder;
+  document.getElementById("noteInput").placeholder = tr.notePlaceholder;
+}
+
+function renderSettingsToggle(){
+  const tr = t();
+  const card = document.getElementById("settingsCard");
+  const btn = document.getElementById("toggleSettingsBtn");
+  card.classList.toggle("collapsed", state.settingsCollapsed);
+  btn.setAttribute("aria-expanded", String(!state.settingsCollapsed));
+  btn.textContent = state.settingsCollapsed
+    ? `${tr.settingsSummary(state.annBase, state.annCarry, state.sickBase)} ▾ ${tr.settingsToggleShow}`
+    : `▴ ${tr.settingsToggleHide}`;
+}
+
 function render(){
+  const tr = t();
   document.getElementById("annBase").value = state.annBase;
   document.getElementById("annCarry").value = state.annCarry;
   document.getElementById("sickBase").value = state.sickBase;
   document.getElementById("userName").value = state.userName || "";
-  document.getElementById("pageTitle").textContent = state.userName ? "🗓️ Cuti 2027 — " + state.userName : "🗓️ Cuti 2027";
+  document.getElementById("pageTitle").textContent = state.userName ? tr.pageTitle + " — " + state.userName : tr.pageTitle;
+  renderSettingsToggle();
 
   const totals = computeTotals();
   const annUsedTotal = totals.annualPool.usedTahunan + totals.annualPool.usedKecemasan;
@@ -445,16 +836,16 @@ function render(){
 
   const upcomingParts = [];
   const annUpcomingTotal = totals.annualPool.upcomingTahunan + totals.annualPool.upcomingKecemasan;
-  if(annUpcomingTotal) upcomingParts.push(annUpcomingTotal+" hari tahunan/kecemasan");
-  if(totals.sakit.upcoming) upcomingParts.push(totals.sakit.upcoming+" hari sakit");
+  if(annUpcomingTotal) upcomingParts.push(tr.upcomingAnnualPart(annUpcomingTotal));
+  if(totals.sakit.upcoming) upcomingParts.push(tr.upcomingSickPart(totals.sakit.upcoming));
   document.getElementById("upcomingHint").textContent = upcomingParts.length
-    ? "Akan datang (belum ditolak dari baki): " + upcomingParts.join(", ")
+    ? tr.upcomingPrefix + upcomingParts.join(", ")
     : "";
 
   const list = document.getElementById("list");
   list.innerHTML = "";
   if(state.entries.length===0){
-    list.innerHTML = '<div class="empty">Belum ada rekod cuti.</div>';
+    list.innerHTML = `<div class="empty">${escapeHtml(tr.emptyList)}</div>`;
   } else {
     const today = todayStr();
     const sorted = [...state.entries].sort((a,b)=> b.start.localeCompare(a.start));
@@ -463,22 +854,24 @@ function render(){
       const row = document.createElement("div");
       row.className = "entry";
       row.innerHTML = `
-        <div>
-          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${TYPE_LABEL[e.type]}</span>
+        <div style="min-width:0;flex:1;">
+          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${escapeHtml(tr.typeLabels[e.type])}</span>
           <div class="dates">${fmtDate(e.start)}${e.start!==e.end ? " – "+fmtDate(e.end) : ""}</div>
           ${e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : ""}
-          <div class="status">${passed ? "Selesai — baki ditolak" : "Akan datang"}</div>
+          <div class="status">${passed ? tr.statusPassed : tr.statusUpcoming}</div>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${e.days} hari</span>
-          <button class="secondary" data-id="${e.id}">Padam</button>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto;">
+          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${tr.daysBadge(e.days)}</span>
+          <button type="button" class="secondary" data-id="${e.id}">${escapeHtml(tr.deleteBtn)}</button>
         </div>`;
       list.appendChild(row);
     });
     list.querySelectorAll("button.secondary").forEach(btn=>{
       btn.addEventListener("click", ()=>{
-        state.entries = state.entries.filter(e=>e.id!==btn.dataset.id);
-        save(); render();
+        showModal(tr.confirmDelete, ()=>{
+          state.entries = state.entries.filter(e=>e.id!==btn.dataset.id);
+          save(); render();
+        });
       });
     });
   }
@@ -487,65 +880,161 @@ function render(){
 }
 
 function renderCalendar(){
+  const tr = t();
+  const lang = state.lang === "en" ? "en" : "ms";
   const leaveMap = {};
   state.entries.forEach(e=>{
     datesInRange(e.start, e.end).forEach(ds=>{
       const d = new Date(ds+"T00:00:00");
       const day = d.getDay();
       if(day===0||day===6) return;
-      leaveMap[ds] = e.type;
+      leaveMap[ds] = e;
     });
   });
 
-  const monthNames = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
-  const dowNames = ["A","I","S","R","K","J","S"];
+  document.querySelectorAll("[data-calview]").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.calview === state.calView);
+  });
+
+  const isSingle = state.calView === "month";
   const cal = document.getElementById("calyear");
+  const calNav = document.getElementById("calNav");
+  const agenda = document.getElementById("monthAgenda");
+  cal.classList.toggle("single-month", isSingle);
+  calNav.style.display = isSingle ? "flex" : "none";
+  agenda.style.display = isSingle ? "flex" : "none";
+  if(isSingle){
+    document.getElementById("calNavTitle").textContent = `${tr.monthsFull[state.calMonth]} ${YEAR}`;
+  }
+
   cal.innerHTML = "";
-  for(let m=0;m<12;m++){
+  const monthStart = isSingle ? state.calMonth : 0;
+  const monthEnd = isSingle ? state.calMonth : 11;
+
+  for(let m=monthStart;m<=monthEnd;m++){
     const first = new Date(YEAR, m, 1);
     const daysInMonth = new Date(YEAR, m+1, 0).getDate();
     const startDow = first.getDay();
     const monthDiv = document.createElement("div");
     monthDiv.className = "month";
-    let html = `<h3>${monthNames[m]} ${YEAR}</h3><div class="mgrid">`;
-    dowNames.forEach(d=> html += `<div class="dow">${d}</div>`);
+    let html = `<h3 data-month-pick="${m}">${tr.months[m]} ${YEAR}</h3><div class="mgrid">`;
+    tr.dows.forEach(d=> html += `<div class="dow">${d}</div>`);
     for(let i=0;i<startDow;i++) html += `<div class="day"></div>`;
     for(let day=1; day<=daysInMonth; day++){
       const ds = YEAR+"-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
-      const type = leaveMap[ds];
-      const holidayName = HOLIDAYS_2027[ds];
-      const bgStyle = type ? `background:var(${TYPE_VAR[type]});color:#fff;font-weight:700;` : "";
-      const cls = holidayName ? "day holiday" : "day";
-      const dataHol = holidayName ? ` data-holiday="${escapeHtml(holidayName)}" data-date="${ds}"` : "";
-      html += `<div class="${cls}" style="${bgStyle}"${dataHol}>${day}</div>`;
+      const leaveEntry = leaveMap[ds];
+      const holiday = HOLIDAYS_2027[ds];
+      const bgStyle = leaveEntry ? `background:var(${TYPE_VAR[leaveEntry.type]});color:#fff;font-weight:700;` : "";
+      const classes = ["day"];
+      if(holiday) classes.push("holiday");
+      if(leaveEntry) classes.push("has-leave");
+      const interactive = holiday || leaveEntry;
+      const dataAttr = interactive ? ` data-date="${ds}"` : "";
+      const titleAttr = holiday ? ` title="${escapeHtml(holiday[lang])}"` : "";
+      html += `<div class="${classes.join(" ")}" style="${bgStyle}"${dataAttr}${titleAttr}>${day}</div>`;
     }
     html += "</div>";
     monthDiv.innerHTML = html;
     cal.appendChild(monthDiv);
   }
-  cal.querySelectorAll(".day.holiday").forEach(cell=>{
-    cell.addEventListener("click", ()=>{
-      showModal(fmtDate(cell.dataset.date) + " — " + cell.dataset.holiday);
+
+  cal.querySelectorAll("h3[data-month-pick]").forEach(h3=>{
+    h3.addEventListener("click", ()=>{
+      state.calMonth = parseInt(h3.dataset.monthPick, 10) || 0;
+      state.calView = "month";
+      save();
+      renderCalendar();
     });
   });
+
+  cal.querySelectorAll(".day[data-date]").forEach(cell=>{
+    cell.addEventListener("click", ()=>{
+      const ds = cell.dataset.date;
+      const holiday = HOLIDAYS_2027[ds];
+      const leaveEntry = leaveMap[ds];
+      const lines = [];
+      if(holiday) lines.push(holiday[lang]);
+      if(leaveEntry){
+        const noteText = leaveEntry.note ? ` (${leaveEntry.note})` : "";
+        lines.push(`${tr.typeLabels[leaveEntry.type]}${noteText}`);
+      }
+      if(lines.length) showModal(fmtDate(ds) + "\n" + lines.join("\n"));
+    });
+  });
+
+  if(isSingle){
+    const prefix = YEAR+"-"+String(state.calMonth+1).padStart(2,"0")+"-";
+    const items = [];
+    Object.keys(HOLIDAYS_2027).sort().forEach(ds=>{
+      if(ds.startsWith(prefix)){
+        items.push(`<div class="agenda-item"><span class="dot" style="background:var(--holiday)"></span><span><b>${fmtDate(ds)}</b> — ${escapeHtml(HOLIDAYS_2027[ds][lang])}</span></div>`);
+      }
+    });
+    const monthDays = Object.keys(leaveMap).filter(ds=>ds.startsWith(prefix)).sort();
+    const seenIds = new Set();
+    monthDays.forEach(ds=>{
+      const e = leaveMap[ds];
+      if(seenIds.has(e.id)) return;
+      seenIds.add(e.id);
+      const range = e.start === e.end ? fmtDate(e.start) : `${fmtDate(e.start)} – ${fmtDate(e.end)}`;
+      const note = e.note ? ` (${escapeHtml(e.note)})` : "";
+      items.push(`<div class="agenda-item"><span class="dot" style="background:var(${TYPE_VAR[e.type]})"></span><span><b>${range}</b> — ${escapeHtml(tr.typeLabels[e.type])}${note}</span></div>`);
+    });
+    agenda.innerHTML = items.length ? items.join("") : `<div class="status">${escapeHtml(tr.noMonthEvents)}</div>`;
+  }
 }
 
-function showModal(msg){
+function showModal(msg, onConfirm = null){
+  const tr = t();
+  pendingModalAction = onConfirm;
   document.getElementById("modalText").textContent = msg;
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const confirmBtn = document.getElementById("modalConfirmBtn");
+  if(onConfirm){
+    closeBtn.className = "ghost";
+    closeBtn.textContent = tr.cancelBtn;
+    confirmBtn.style.display = "block";
+    confirmBtn.textContent = tr.deleteBtn;
+  } else {
+    closeBtn.className = "";
+    closeBtn.textContent = tr.okBtn;
+    confirmBtn.style.display = "none";
+  }
   document.getElementById("modalOverlay").classList.add("show");
 }
 function hideModal(){
+  pendingModalAction = null;
   document.getElementById("modalOverlay").classList.remove("show");
 }
 document.getElementById("modalCloseBtn").addEventListener("click", hideModal);
+document.getElementById("modalConfirmBtn").addEventListener("click", ()=>{
+  const action = pendingModalAction;
+  hideModal();
+  if(typeof action === "function") action();
+});
 document.getElementById("modalOverlay").addEventListener("click", (e)=>{
   if(e.target.id==="modalOverlay") hideModal();
+});
+
+document.getElementById("toggleSettingsBtn").addEventListener("click", ()=>{
+  state.settingsCollapsed = !state.settingsCollapsed;
+  save();
+  renderSettingsToggle();
 });
 
 document.getElementById("annBase").addEventListener("change", e=>{ state.annBase = parseFloat(e.target.value)||0; save(); render(); });
 document.getElementById("annCarry").addEventListener("change", e=>{ state.annCarry = parseFloat(e.target.value)||0; save(); render(); });
 document.getElementById("sickBase").addEventListener("change", e=>{ state.sickBase = parseFloat(e.target.value)||0; save(); render(); });
 document.getElementById("userName").addEventListener("change", e=>{ state.userName = e.target.value.trim(); save(); render(); });
+
+document.querySelectorAll("[data-lang-opt]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    state.lang = btn.dataset.langOpt === "en" ? "en" : "ms";
+    save();
+    applyLang();
+    render();
+  });
+});
 
 document.querySelectorAll("[data-theme-opt]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
@@ -555,41 +1044,82 @@ document.querySelectorAll("[data-theme-opt]").forEach(btn=>{
   });
 });
 
+document.querySelectorAll("[data-calview]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    state.calView = btn.dataset.calview === "month" ? "month" : "all";
+    save();
+    renderCalendar();
+  });
+});
+
+document.getElementById("prevMonthBtn").addEventListener("click", ()=>{
+  state.calMonth = (state.calMonth + 11) % 12;
+  save();
+  renderCalendar();
+});
+document.getElementById("nextMonthBtn").addEventListener("click", ()=>{
+  state.calMonth = (state.calMonth + 1) % 12;
+  save();
+  renderCalendar();
+});
+
+const startInput = document.getElementById("startDate");
+const endInput = document.getElementById("endDate");
+const halfInput = document.getElementById("halfDayInput");
+
+function syncDateInputs(){
+  const startVal = startInput.value;
+  endInput.min = startVal || "2027-01-01";
+  endInput.disabled = halfInput.checked;
+  if(halfInput.checked && startVal){
+    endInput.value = startVal;
+  } else if(startVal && endInput.value && endInput.value < startVal){
+    endInput.value = startVal;
+  }
+}
+startInput.addEventListener("change", syncDateInputs);
+halfInput.addEventListener("change", syncDateInputs);
+
 function applyTheme(){
   const theme = state.theme === "midnight" ? "midnight" : "white-glass";
   document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeColorMeta").setAttribute("content", theme === "midnight" ? "#050811" : "#f8fafc");
   document.querySelectorAll("[data-theme-opt]").forEach(btn=>{
     btn.classList.toggle("active", btn.dataset.themeOpt === theme);
   });
 }
 
 document.getElementById("addBtn").addEventListener("click", ()=>{
+  const tr = t();
   const type = document.getElementById("typeInput").value;
-  const start = document.getElementById("startDate").value;
-  let end = document.getElementById("endDate").value || start;
+  const start = startInput.value;
+  let end = endInput.value || start;
   const note = document.getElementById("noteInput").value.trim();
-  const isHalf = document.getElementById("halfDayInput").checked;
-  if(!start){ showModal("Sila isi tarikh mula."); return; }
+  const isHalf = halfInput.checked;
+  if(!start){ showModal(tr.errNoStart); return; }
   let days;
   if(isHalf){
     end = start;
     const d = new Date(start+"T00:00:00").getDay();
-    if(d===0||d===6){ showModal("Tarikh separuh hari jatuh pada hujung minggu."); return; }
+    if(d===0||d===6){ showModal(tr.errHalfWeekend); return; }
     days = 0.5;
   } else {
     days = workdaysBetween(start, end);
   }
-  if(days<=0){ showModal("Julat tarikh tidak sah atau semuanya hujung minggu."); return; }
+  if(days<=0){ showModal(tr.errInvalidRange); return; }
   state.entries.push({ id: Date.now().toString(36), type, start, end, note, days });
   save(); render();
-  document.getElementById("startDate").value = "";
-  document.getElementById("endDate").value = "";
+  startInput.value = "";
+  endInput.value = "";
+  endInput.min = "2027-01-01";
+  endInput.disabled = false;
   document.getElementById("noteInput").value = "";
-  document.getElementById("halfDayInput").checked = false;
+  halfInput.checked = false;
 });
 
 load();
 applyTheme();
+applyLang();
 render();
 </script>
 </body>
