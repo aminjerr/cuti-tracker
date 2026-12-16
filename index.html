@@ -108,10 +108,11 @@ body::before{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  flex-wrap:wrap;
   gap:10px;
   margin-bottom:14px;
 }
-.title-col{min-width:0;flex:1;}
+.title-col{min-width:160px;flex:1;}
 h1{
   font-size:1.2rem;
   margin:0;
@@ -125,7 +126,13 @@ h1{
   margin-top:2px;
 }
 
-.theme-switch{
+.topbar-controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+.pill-switch{
   display:inline-flex;
   flex-shrink:0;
   padding:3px;
@@ -137,19 +144,19 @@ h1{
   border:1px solid var(--border);
   box-shadow:var(--shadow);
 }
-.theme-btn{
+.pill-btn{
   background:transparent;
   color:var(--muted);
   border:none;
   border-radius:999px;
-  padding:7px 11px;
+  padding:7px 10px;
   min-height:34px;
   font-size:.75rem;
   font-weight:600;
   cursor:pointer;
   touch-action:manipulation;
 }
-.theme-btn.active{
+.pill-btn.active{
   background:var(--accent);
   color:var(--accent-text);
   box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent);
@@ -540,6 +547,7 @@ button.ghost{
   .field{min-width:100%;}
   .row-dates .field{min-width:160px;}
   .settings-toggle{display:none;}
+  .pill-btn{padding:6px 8px;font-size:.72rem;}
 
   [data-tab-panel]{display:none;}
   [data-tab-panel].tab-active{display:block;}
@@ -609,75 +617,81 @@ button.ghost{
   <div class="topbar">
     <div class="title-col">
       <h1 id="pageTitle">🗓️ Cuti 2027</h1>
-      <div class="sub">Rekod & baki cuti peribadi 2027</div>
+      <div class="sub" data-i18n="appSub">Rekod & baki cuti peribadi 2027</div>
     </div>
-    <div class="theme-switch" role="group" aria-label="Pilih tema">
-      <button type="button" class="theme-btn" data-theme-opt="white-glass">🤍 Cerah</button>
-      <button type="button" class="theme-btn" data-theme-opt="midnight">🌙 Gelap</button>
+    <div class="topbar-controls">
+      <div class="pill-switch" id="langSwitch" role="group" aria-label="Pilih bahasa">
+        <button type="button" class="pill-btn" data-lang-opt="ms">BM</button>
+        <button type="button" class="pill-btn" data-lang-opt="en">EN</button>
+      </div>
+      <div class="pill-switch" id="themeSwitch" role="group" aria-label="Pilih tema">
+        <button type="button" class="pill-btn" data-theme-opt="white-glass" data-i18n="themeLight">🤍 Cerah</button>
+        <button type="button" class="pill-btn" data-theme-opt="midnight" data-i18n="themeDark">🌙 Gelap</button>
+      </div>
     </div>
   </div>
 
   <!-- TAB: UTAMA -->
   <section data-tab-panel="utama" class="tab-active">
     <div class="card">
-      <h2>Ringkasan Baki</h2>
+      <h2 data-i18n="balanceSummary">Ringkasan Baki</h2>
       <div class="tcards">
         <div class="tcard" style="--c:var(--annual)">
-          <div class="ttl">CUTI TAHUNAN (termasuk kecemasan)</div>
+          <div class="ttl" data-i18n="annualTitle">CUTI TAHUNAN (termasuk kecemasan)</div>
           <div class="grid">
-            <div>Kelayakan<b id="annTotal">0</b></div>
-            <div>Tahunan<b id="annUsedTahunan">0</b></div>
-            <div>Kecemasan<b id="annUsedEmer">0</b></div>
-            <div>Baki<b id="annLeft" class="baki-val">0</b></div>
+            <div><span data-i18n="entitlement">Kelayakan</span><b id="annTotal">0</b></div>
+            <div><span data-i18n="annualShort">Tahunan</span><b id="annUsedTahunan">0</b></div>
+            <div><span data-i18n="emergencyShort">Kecemasan</span><b id="annUsedEmer">0</b></div>
+            <div><span data-i18n="balance">Baki</span><b id="annLeft" class="baki-val">0</b></div>
           </div>
         </div>
         <div class="tcard sick-card" style="--c:var(--sick)">
-          <div class="ttl">CUTI SAKIT</div>
+          <div class="ttl" data-i18n="sickTitle">CUTI SAKIT</div>
           <div class="grid">
-            <div>Kelayakan<b id="sickTotal">0</b></div>
-            <div>Diguna<b id="sickUsed">0</b></div>
-            <div>Baki<b id="sickLeft" class="baki-val">0</b></div>
+            <div><span data-i18n="entitlement">Kelayakan</span><b id="sickTotal">0</b></div>
+            <div><span data-i18n="used">Diguna</span><b id="sickUsed">0</b></div>
+            <div><span data-i18n="balance">Baki</span><b id="sickLeft" class="baki-val">0</b></div>
           </div>
         </div>
       </div>
-      <div class="hint">Cuti kecemasan ditolak daripada baki cuti tahunan yang sama, tetapi direkod dalam kategorinya sendiri.</div>
+      <div class="hint" data-i18n="emergencyHint">Cuti kecemasan ditolak daripada baki cuti tahunan yang sama, tetapi direkod dalam kategorinya sendiri.</div>
       <div class="hint warn" id="upcomingHint"></div>
     </div>
 
     <div class="card">
-      <h2>Mohon / Rekod Cuti</h2>
+      <h2 data-i18n="applyTitle">Mohon / Rekod Cuti</h2>
       <div class="row">
         <div class="field">
-          <label for="typeInput">Jenis Cuti</label>
+          <label for="typeInput" data-i18n="leaveTypeLabel">Jenis Cuti</label>
           <select id="typeInput">
-            <option value="tahunan">Cuti Tahunan</option>
-            <option value="sakit">Cuti Sakit</option>
-            <option value="kecemasan">Cuti Kecemasan</option>
+            <option value="tahunan" data-i18n="typeAnnual">Cuti Tahunan</option>
+            <option value="sakit" data-i18n="typeSick">Cuti Sakit</option>
+            <option value="kecemasan" data-i18n="typeEmergency">Cuti Kecemasan</option>
           </select>
         </div>
       </div>
       <div class="row row-dates" style="margin-top:10px;">
-        <div class="field"><label for="startDate">Tarikh Mula</label><input type="date" id="startDate" min="2027-01-01" max="2027-12-31"></div>
-        <div class="field"><label for="endDate">Tarikh Akhir</label><input type="date" id="endDate" min="2027-01-01" max="2027-12-31"></div>
+        <div class="field"><label for="startDate" data-i18n="startDateLabel">Tarikh Mula</label><input type="date" id="startDate" min="2027-01-01" max="2027-12-31"></div>
+        <div class="field"><label for="endDate" data-i18n="endDateLabel">Tarikh Akhir</label><input type="date" id="endDate" min="2027-01-01" max="2027-12-31"></div>
       </div>
       <div class="row" style="margin-top:10px;">
         <div class="field">
           <label class="check-pill" for="halfDayInput">
             <input type="checkbox" id="halfDayInput">
-            <span>Separuh Hari (0.5 hari)</span>
+            <span data-i18n="halfDayLabel">Separuh Hari (0.5 hari)</span>
           </label>
         </div>
-        <div class="field"><label for="noteInput">Catatan (pilihan)</label><textarea id="noteInput" rows="1" placeholder="cth: Balik kampung"></textarea></div>
+        <div class="field"><label for="noteInput" data-i18n="noteLabel">Catatan (pilihan)</label><textarea id="noteInput" rows="1" placeholder="cth: Balik kampung"></textarea></div>
       </div>
-      <div class="hint">Sabtu, Ahad & cuti umum (Selangor) tidak dikira. Baki hanya ditolak selepas tarikh cuti berlalu.</div>
-      <div style="margin-top:12px;"><button id="addBtn" class="btn-full">+ Tambah Rekod</button></div>
+      <div class="hint" data-i18n="applyHint">Sabtu, Ahad & cuti umum (Selangor) tidak dikira. Baki hanya ditolak selepas tarikh cuti berlalu.</div>
+      <div style="margin-top:12px;"><button id="addBtn" class="btn-full" data-i18n="addBtn">+ Tambah Rekod</button></div>
     </div>
   </section>
 
   <!-- TAB: REKOD -->
   <section data-tab-panel="rekod">
     <div class="card">
-      <h2>Senarai Rekod <span class="settings-summary" id="listCount"></span></h2>
+      <h2><span data-i18n="recordsTitle">Senarai Rekod</span> <span class="settings-summary" id="listCount"></span></h2>
       <div id="list"></div>
     </div>
   </section>
@@ -686,7 +700,7 @@ button.ghost{
   <section data-tab-panel="kalendar">
     <div class="card">
       <h2>
-        <span>Kalendar 2027</span>
+        <span data-i18n="calendarTitle">Kalendar 2027</span>
         <button type="button" class="ghost" id="calModeBtn">Semua Bulan</button>
       </h2>
 
@@ -705,12 +719,12 @@ button.ghost{
       <div id="monthHolidays" class="month-holidays"></div>
 
       <div class="legend">
-        <span><span class="dot" style="background:var(--annual)"></span>Tahunan</span>
-        <span><span class="dot" style="background:var(--sick)"></span>Sakit</span>
-        <span><span class="dot" style="background:var(--emer)"></span>Kecemasan</span>
-        <span><span class="dot" style="background:var(--holiday)"></span>Cuti Umum (Selangor)</span>
+        <span><span class="dot" style="background:var(--annual)"></span><span data-i18n="annualShort">Tahunan</span></span>
+        <span><span class="dot" style="background:var(--sick)"></span><span data-i18n="sickShort">Sakit</span></span>
+        <span><span class="dot" style="background:var(--emer)"></span><span data-i18n="emergencyShort">Kecemasan</span></span>
+        <span><span class="dot" style="background:var(--holiday)"></span><span data-i18n="holidayLegend">Cuti Umum (Selangor)</span></span>
       </div>
-      <div class="hint">Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.</div>
+      <div class="hint" data-i18n="calendarHint">Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.</div>
     </div>
   </section>
 
@@ -718,49 +732,49 @@ button.ghost{
   <section data-tab-panel="tetapan">
     <div class="card">
       <h2>
-        <span>Tetapan Kelayakan</span>
+        <span data-i18n="settingsTitle">Tetapan Kelayakan</span>
         <button type="button" class="settings-toggle" id="settingsToggleBtn">Ubah</button>
       </h2>
       <div id="settingsSummary" class="settings-summary"></div>
       <div id="settingsBody">
         <div class="row" style="margin-top:8px;">
-          <div class="field"><label for="userName">Nama</label><input type="text" id="userName" placeholder="Nama anda"></div>
+          <div class="field"><label for="userName" data-i18n="nameLabel">Nama</label><input type="text" id="userName" placeholder="Nama anda"></div>
         </div>
         <div class="row" style="margin-top:10px;">
-          <div class="field"><label for="annBase">Cuti Tahunan (hari)</label><input type="number" inputmode="decimal" id="annBase" min="0" step="0.5"></div>
-          <div class="field"><label for="annCarry">Bawa Hadapan (hari)</label><input type="number" inputmode="decimal" id="annCarry" min="0" step="0.5"></div>
-          <div class="field"><label for="sickBase">Cuti Sakit (hari)</label><input type="number" inputmode="decimal" id="sickBase" min="0" step="0.5"></div>
+          <div class="field"><label for="annBase" data-i18n="annBaseLabel">Cuti Tahunan (hari)</label><input type="number" inputmode="decimal" id="annBase" min="0" step="0.5"></div>
+          <div class="field"><label for="annCarry" data-i18n="annCarryLabel">Bawa Hadapan (hari)</label><input type="number" inputmode="decimal" id="annCarry" min="0" step="0.5"></div>
+          <div class="field"><label for="sickBase" data-i18n="sickBaseLabel">Cuti Sakit (hari)</label><input type="number" inputmode="decimal" id="sickBase" min="0" step="0.5"></div>
         </div>
-        <div class="hint">Cuti kecemasan tiada had ditetapkan — hanya direkod dan ditolak daripada baki cuti tahunan.</div>
+        <div class="hint" data-i18n="settingsHint">Cuti kecemasan tiada had ditetapkan — hanya direkod dan ditolak daripada baki cuti tahunan.</div>
 
         <div class="backup-bar">
-          <div class="backup-title">Sandaran & Eksport Data</div>
+          <div class="backup-title" data-i18n="backupTitle">Sandaran & Eksport Data</div>
           <div class="backup-actions">
-            <button type="button" class="ghost" id="exportJsonBtn">⬇️ Eksport JSON</button>
-            <button type="button" class="ghost" id="importJsonBtn">⬆️ Import JSON</button>
-            <button type="button" class="ghost" id="exportCsvBtn">📊 Eksport CSV</button>
+            <button type="button" class="ghost" id="exportJsonBtn" data-i18n="exportJson">⬇️ Eksport JSON</button>
+            <button type="button" class="ghost" id="importJsonBtn" data-i18n="importJson">⬆️ Import JSON</button>
+            <button type="button" class="ghost" id="exportCsvBtn" data-i18n="exportCsv">📊 Eksport CSV</button>
           </div>
           <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
-          <div class="hint">Simpan fail JSON sebagai sandaran penuh atau muat turun CSV untuk dibuka dalam Excel / Google Sheets.</div>
+          <div class="hint" data-i18n="backupHint">Simpan fail JSON sebagai sandaran penuh atau muat turun CSV untuk dibuka dalam Excel / Google Sheets.</div>
         </div>
       </div>
     </div>
   </section>
 </div>
 
-<nav class="bottom-nav" aria-label="Navigasi utama">
+<nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama">
   <button type="button" class="nav-btn active" data-tab="utama">
-    <span class="ico">🏠</span><span>Utama</span>
+    <span class="ico">🏠</span><span data-i18n="navHome">Utama</span>
   </button>
   <button type="button" class="nav-btn" data-tab="rekod">
-    <span class="ico">📋</span><span>Rekod</span>
+    <span class="ico">📋</span><span data-i18n="navRecords">Rekod</span>
     <span class="nav-badge" id="rekodBadge"></span>
   </button>
   <button type="button" class="nav-btn" data-tab="kalendar">
-    <span class="ico">📅</span><span>Kalendar</span>
+    <span class="ico">📅</span><span data-i18n="navCalendar">Kalendar</span>
   </button>
   <button type="button" class="nav-btn" data-tab="tetapan">
-    <span class="ico">⚙️</span><span>Tetapan</span>
+    <span class="ico">⚙️</span><span data-i18n="navSettings">Tetapan</span>
   </button>
 </nav>
 
@@ -770,7 +784,7 @@ button.ghost{
   <div id="modalBox">
     <p id="modalText"></p>
     <div class="modal-actions">
-      <button type="button" class="ghost" id="modalCancelBtn" style="display:none;">Batal</button>
+      <button type="button" class="ghost" id="modalCancelBtn" style="display:none;" data-i18n="cancel">Batal</button>
       <button type="button" id="modalCloseBtn">OK</button>
     </div>
   </div>
@@ -779,34 +793,225 @@ button.ghost{
 <script>
 const KEY = "cuti_data_2027_v1";
 const YEAR = 2027;
-const TYPE_LABEL = {tahunan:"Cuti Tahunan", sakit:"Cuti Sakit", kecemasan:"Cuti Kecemasan"};
 const TYPE_VAR = {tahunan:"--annual", sakit:"--sick", kecemasan:"--emer"};
-const MONTH_NAMES = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
-const MONTH_FULL = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 
-// Cuti umum Persekutuan & Selangor 2027
-const HOLIDAYS_2027 = {
-  "2027-01-01": "Tahun Baharu",
-  "2027-01-22": "Thaipusam",
-  "2027-02-06": "Tahun Baharu Cina",
-  "2027-02-07": "Tahun Baharu Cina (Hari Ke-2)",
-  "2027-02-24": "Nuzul Al-Quran",
-  "2027-03-10": "Hari Raya Aidilfitri",
-  "2027-03-11": "Hari Raya Aidilfitri (Hari Ke-2)",
-  "2027-05-01": "Hari Pekerja",
-  "2027-05-17": "Hari Raya Aidiladha",
-  "2027-05-20": "Hari Wesak",
-  "2027-06-06": "Awal Muharam",
-  "2027-06-07": "Hari Keputeraan Yang di-Pertuan Agong",
-  "2027-08-15": "Maulidur Rasul",
-  "2027-08-31": "Hari Kebangsaan",
-  "2027-09-16": "Hari Malaysia",
-  "2027-10-28": "Deepavali",
-  "2027-12-11": "Hari Keputeraan Sultan Selangor",
-  "2027-12-25": "Hari Krismas"
+const I18N = {
+  ms: {
+    docTitle: "Cuti 2027",
+    appTitle: "🗓️ Cuti 2027",
+    appSub: "Rekod & baki cuti peribadi 2027",
+    langAria: "Pilih bahasa",
+    themeAria: "Pilih tema",
+    navAria: "Navigasi utama",
+    prevMonthAria: "Bulan sebelum",
+    nextMonthAria: "Bulan seterusnya",
+    themeLight: "🤍 Cerah",
+    themeDark: "🌙 Gelap",
+    balanceSummary: "Ringkasan Baki",
+    annualTitle: "CUTI TAHUNAN (termasuk kecemasan)",
+    sickTitle: "CUTI SAKIT",
+    entitlement: "Kelayakan",
+    annualShort: "Tahunan",
+    sickShort: "Sakit",
+    emergencyShort: "Kecemasan",
+    used: "Diguna",
+    balance: "Baki",
+    emergencyHint: "Cuti kecemasan ditolak daripada baki cuti tahunan yang sama, tetapi direkod dalam kategorinya sendiri.",
+    applyTitle: "Mohon / Rekod Cuti",
+    leaveTypeLabel: "Jenis Cuti",
+    typeAnnual: "Cuti Tahunan",
+    typeSick: "Cuti Sakit",
+    typeEmergency: "Cuti Kecemasan",
+    startDateLabel: "Tarikh Mula",
+    endDateLabel: "Tarikh Akhir",
+    halfDayLabel: "Separuh Hari (0.5 hari)",
+    noteLabel: "Catatan (pilihan)",
+    notePlaceholder: "cth: Balik kampung",
+    applyHint: "Sabtu, Ahad & cuti umum (Selangor) tidak dikira. Baki hanya ditolak selepas tarikh cuti berlalu.",
+    addBtn: "+ Tambah Rekod",
+    recordsTitle: "Senarai Rekod",
+    emptyRecords: "Belum ada rekod cuti.",
+    calendarTitle: "Kalendar 2027",
+    allMonths: "Semua Bulan",
+    oneMonth: "1 Bulan",
+    holidayLegend: "Cuti Umum (Selangor)",
+    calendarHint: "Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.",
+    settingsTitle: "Tetapan Kelayakan",
+    editBtn: "Ubah",
+    closeBtn: "Tutup",
+    nameLabel: "Nama",
+    namePlaceholder: "Nama anda",
+    annBaseLabel: "Cuti Tahunan (hari)",
+    annCarryLabel: "Bawa Hadapan (hari)",
+    sickBaseLabel: "Cuti Sakit (hari)",
+    settingsHint: "Cuti kecemasan tiada had ditetapkan — hanya direkod dan ditolak daripada baki cuti tahunan.",
+    backupTitle: "Sandaran & Eksport Data",
+    exportJson: "⬇️ Eksport JSON",
+    importJson: "⬆️ Import JSON",
+    exportCsv: "📊 Eksport CSV",
+    backupHint: "Simpan fail JSON sebagai sandaran penuh atau muat turun CSV untuk dibuka dalam Excel / Google Sheets.",
+    navHome: "Utama",
+    navRecords: "Rekod",
+    navCalendar: "Kalendar",
+    navSettings: "Tetapan",
+    cancel: "Batal",
+    deleteBtn: "Padam",
+    importBtn: "Import",
+    statusPassed: "Selesai — baki ditolak",
+    statusUpcoming: "Akan datang",
+    statusPassedCsv: "Selesai",
+    statusUpcomingCsv: "Akan datang",
+    confirmDelete: "Padam rekod cuti ini?",
+    toastDeleted: "Rekod dipadam",
+    toastJsonExported: "✓ Sandaran JSON dimuat turun",
+    toastCsvExported: "✓ Fail CSV dimuat turun",
+    toastImported: "✓ Data berjaya diimport",
+    errInvalidJson: "Format fail JSON tidak sah.",
+    errReadJson: "Gagal membaca fail JSON. Pastikan fail tidak rosak.",
+    errNoStart: "Sila isi tarikh mula.",
+    errHalfWeekend: "Tarikh separuh hari jatuh pada hujung minggu.",
+    errInvalidRange: "Julat tarikh tidak sah atau jatuh pada hujung minggu / cuti umum.",
+    errHalfHoliday: (name) => `Tarikh ini jatuh pada cuti umum (${name}).`,
+    confirmImport: (n) => `Gantikan data semasa dengan ${n} rekod daripada fail sandaran ini?`,
+    toastAdded: (days, holCount) => {
+      const extra = holCount ? ` (${holCount} cuti umum dikecualikan)` : "";
+      return `✓ Rekod ${days} hari ditambah${extra}`;
+    },
+    upcomingPrefix: "Akan datang (belum ditolak dari baki): ",
+    upcomingAnn: (n) => `${n} hari tahunan/kecemasan`,
+    upcomingSick: (n) => `${n} hari sakit`,
+    listCount: (n) => `${n} rekod`,
+    daysLabel: (n) => `${n} hari`,
+    holExcluded: (n) => ` · ${n} cuti umum dikecualikan`,
+    settingsSummary: (b, c, s) => `Tahunan: ${b} + ${c} hari · Sakit: ${s} hari`,
+    csvHeaders: ["Jenis Cuti", "Tarikh Mula", "Tarikh Akhir", "Bilangan Hari", "Status", "Cuti Umum Dikecualikan", "Catatan"],
+    locale: "ms-MY",
+    monthNames: ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"],
+    monthFull: ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],
+    dowNames: ["A","I","S","R","K","J","S"],
+    typeLabel: { tahunan:"Cuti Tahunan", sakit:"Cuti Sakit", kecemasan:"Cuti Kecemasan" }
+  },
+  en: {
+    docTitle: "Leave 2027",
+    appTitle: "🗓️ Leave 2027",
+    appSub: "Personal 2027 leave record & balance",
+    langAria: "Choose language",
+    themeAria: "Choose theme",
+    navAria: "Main navigation",
+    prevMonthAria: "Previous month",
+    nextMonthAria: "Next month",
+    themeLight: "🤍 Light",
+    themeDark: "🌙 Dark",
+    balanceSummary: "Balance Summary",
+    annualTitle: "ANNUAL LEAVE (incl. emergency)",
+    sickTitle: "SICK LEAVE",
+    entitlement: "Entitlement",
+    annualShort: "Annual",
+    sickShort: "Sick",
+    emergencyShort: "Emergency",
+    used: "Used",
+    balance: "Balance",
+    emergencyHint: "Emergency leave is deducted from the same annual leave balance, but recorded under its own category.",
+    applyTitle: "Apply / Record Leave",
+    leaveTypeLabel: "Leave Type",
+    typeAnnual: "Annual Leave",
+    typeSick: "Sick Leave",
+    typeEmergency: "Emergency Leave",
+    startDateLabel: "Start Date",
+    endDateLabel: "End Date",
+    halfDayLabel: "Half Day (0.5 day)",
+    noteLabel: "Notes (optional)",
+    notePlaceholder: "e.g. Family trip",
+    applyHint: "Saturdays, Sundays & public holidays (Selangor) are excluded. Balance is only deducted after the leave date passes.",
+    addBtn: "+ Add Record",
+    recordsTitle: "Leave Records",
+    emptyRecords: "No leave records yet.",
+    calendarTitle: "2027 Calendar",
+    allMonths: "All Months",
+    oneMonth: "1 Month",
+    holidayLegend: "Public Holiday (Selangor)",
+    calendarHint: "Federal & Selangor 2027 public holidays. Replacement holidays falling on Sunday/Friday are not calculated automatically — please check the official state calendar.",
+    settingsTitle: "Entitlement Settings",
+    editBtn: "Edit",
+    closeBtn: "Close",
+    nameLabel: "Name",
+    namePlaceholder: "Your name",
+    annBaseLabel: "Annual Leave (days)",
+    annCarryLabel: "Carried Forward (days)",
+    sickBaseLabel: "Sick Leave (days)",
+    settingsHint: "Emergency leave has no fixed limit — it is only recorded and deducted from the annual leave balance.",
+    backupTitle: "Backup & Export Data",
+    exportJson: "⬇️ Export JSON",
+    importJson: "⬆️ Import JSON",
+    exportCsv: "📊 Export CSV",
+    backupHint: "Save a JSON file as a full backup or download CSV to open in Excel / Google Sheets.",
+    navHome: "Home",
+    navRecords: "Records",
+    navCalendar: "Calendar",
+    navSettings: "Settings",
+    cancel: "Cancel",
+    deleteBtn: "Delete",
+    importBtn: "Import",
+    statusPassed: "Completed — deducted",
+    statusUpcoming: "Upcoming",
+    statusPassedCsv: "Completed",
+    statusUpcomingCsv: "Upcoming",
+    confirmDelete: "Delete this leave record?",
+    toastDeleted: "Record deleted",
+    toastJsonExported: "✓ JSON backup downloaded",
+    toastCsvExported: "✓ CSV file downloaded",
+    toastImported: "✓ Data imported successfully",
+    errInvalidJson: "Invalid JSON file format.",
+    errReadJson: "Failed to read JSON file. Please make sure the file is not corrupted.",
+    errNoStart: "Please select a start date.",
+    errHalfWeekend: "The half-day date falls on a weekend.",
+    errInvalidRange: "Invalid date range or it falls on weekends / public holidays.",
+    errHalfHoliday: (name) => `This date falls on a public holiday (${name}).`,
+    confirmImport: (n) => `Replace current data with ${n} ${n === 1 ? "record" : "records"} from this backup file?`,
+    toastAdded: (days, holCount) => {
+      const unit = days <= 1 ? "day" : "days";
+      const extra = holCount ? ` (${holCount} public ${holCount === 1 ? "holiday" : "holidays"} excluded)` : "";
+      return `✓ Added ${days}-${unit} record${extra}`;
+    },
+    upcomingPrefix: "Upcoming (not yet deducted from balance): ",
+    upcomingAnn: (n) => `${n} ${n <= 1 ? "day" : "days"} annual/emergency`,
+    upcomingSick: (n) => `${n} sick ${n <= 1 ? "day" : "days"}`,
+    listCount: (n) => `${n} ${n === 1 ? "record" : "records"}`,
+    daysLabel: (n) => `${n} ${n <= 1 ? "day" : "days"}`,
+    holExcluded: (n) => ` · ${n} public ${n === 1 ? "holiday" : "holidays"} excluded`,
+    settingsSummary: (b, c, s) => `Annual: ${b} + ${c} days · Sick: ${s} days`,
+    csvHeaders: ["Leave Type", "Start Date", "End Date", "Days", "Status", "Excluded Public Holidays", "Notes"],
+    locale: "en-GB",
+    monthNames: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    monthFull: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+    dowNames: ["S","M","T","W","T","F","S"],
+    typeLabel: { tahunan:"Annual Leave", sakit:"Sick Leave", kecemasan:"Emergency Leave" }
+  }
 };
 
-let state = { userName:"", annBase:18, annCarry:5, sickBase:14, theme:"white-glass", entries: [] };
+// Cuti umum Persekutuan & Selangor 2027 / Federal & Selangor 2027 Public Holidays
+const HOLIDAYS_2027 = {
+  "2027-01-01": { ms: "Tahun Baharu", en: "New Year's Day" },
+  "2027-01-22": { ms: "Thaipusam", en: "Thaipusam" },
+  "2027-02-06": { ms: "Tahun Baharu Cina", en: "Chinese New Year" },
+  "2027-02-07": { ms: "Tahun Baharu Cina (Hari Ke-2)", en: "Chinese New Year (Day 2)" },
+  "2027-02-24": { ms: "Nuzul Al-Quran", en: "Nuzul Al-Quran" },
+  "2027-03-10": { ms: "Hari Raya Aidilfitri", en: "Hari Raya Aidilfitri" },
+  "2027-03-11": { ms: "Hari Raya Aidilfitri (Hari Ke-2)", en: "Hari Raya Aidilfitri (Day 2)" },
+  "2027-05-01": { ms: "Hari Pekerja", en: "Labour Day" },
+  "2027-05-17": { ms: "Hari Raya Aidiladha", en: "Hari Raya Aidiladha" },
+  "2027-05-20": { ms: "Hari Wesak", en: "Wesak Day" },
+  "2027-06-06": { ms: "Awal Muharam", en: "Awal Muharram" },
+  "2027-06-07": { ms: "Hari Keputeraan Yang di-Pertuan Agong", en: "Yang di-Pertuan Agong's Birthday" },
+  "2027-08-15": { ms: "Maulidur Rasul", en: "Prophet Muhammad's Birthday" },
+  "2027-08-31": { ms: "Hari Kebangsaan", en: "National Day" },
+  "2027-09-16": { ms: "Hari Malaysia", en: "Malaysia Day" },
+  "2027-10-28": { ms: "Deepavali", en: "Deepavali" },
+  "2027-12-11": { ms: "Hari Keputeraan Sultan Selangor", en: "Sultan of Selangor's Birthday" },
+  "2027-12-25": { ms: "Hari Krismas", en: "Christmas Day" }
+};
+
+let state = { userName:"", annBase:18, annCarry:5, sickBase:14, theme:"white-glass", lang:"ms", entries: [] };
 let activeTab = "utama";
 let calSingleMonth = window.innerWidth <= 640;
 let selectedMonth = (new Date().getFullYear() === YEAR) ? new Date().getMonth() : 0;
@@ -816,11 +1021,22 @@ let confirmLabel = "Padam";
 let confirmColor = "var(--danger)";
 let toastTimer = null;
 
+function t(){
+  return I18N[state.lang === "en" ? "en" : "ms"];
+}
+
+function getHolidayName(dateStr){
+  const h = HOLIDAYS_2027[dateStr];
+  if(!h) return "";
+  return h[state.lang === "en" ? "en" : "ms"];
+}
+
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(raw) state = Object.assign(state, JSON.parse(raw));
     if(state.theme !== "midnight") state.theme = "white-glass";
+    if(state.lang !== "en") state.lang = "ms";
     if(!Array.isArray(state.entries)) state.entries = [];
   }catch(e){ console.error("load failed", e); }
 }
@@ -855,7 +1071,7 @@ function analyzeRange(startStr, endStr){
     const day = d.getDay();
     if(day !== 0 && day !== 6){
       if(HOLIDAYS_2027[ds]){
-        skippedHolidays.push(HOLIDAYS_2027[ds]);
+        skippedHolidays.push(ds);
       } else {
         workdays++;
       }
@@ -879,7 +1095,7 @@ function datesInRange(startStr, endStr){
 
 function fmtDate(s){
   const d = new Date(s+"T00:00:00");
-  return d.toLocaleDateString("ms-MY",{day:"2-digit",month:"short",year:"numeric"});
+  return d.toLocaleDateString(t().locale,{day:"2-digit",month:"short",year:"numeric"});
 }
 
 function escapeHtml(s){
@@ -894,6 +1110,32 @@ function showToast(msg){
   el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=> el.classList.remove("show"), 2600);
+}
+
+function applyLanguage(){
+  const lang = state.lang === "en" ? "en" : "ms";
+  const dict = t();
+  document.documentElement.setAttribute("lang", lang);
+  document.title = dict.docTitle;
+
+  document.querySelectorAll("[data-lang-opt]").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.langOpt === lang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+    if(typeof dict[key] === "string"){
+      el.textContent = dict[key];
+    }
+  });
+
+  document.getElementById("langSwitch").setAttribute("aria-label", dict.langAria);
+  document.getElementById("themeSwitch").setAttribute("aria-label", dict.themeAria);
+  document.getElementById("bottomNav").setAttribute("aria-label", dict.navAria);
+  document.getElementById("prevMonthBtn").setAttribute("aria-label", dict.prevMonthAria);
+  document.getElementById("nextMonthBtn").setAttribute("aria-label", dict.nextMonthAria);
+  document.getElementById("noteInput").placeholder = dict.notePlaceholder;
+  document.getElementById("userName").placeholder = dict.namePlaceholder;
 }
 
 function computeTotals(){
@@ -915,27 +1157,33 @@ function computeTotals(){
 }
 
 function renderSettingsVisibility(){
+  const dict = t();
   const isMobile = window.innerWidth <= 640;
   const body = document.getElementById("settingsBody");
   const summary = document.getElementById("settingsSummary");
   const btn = document.getElementById("settingsToggleBtn");
-  summary.textContent = `Tahunan: ${state.annBase} + ${state.annCarry} hari · Sakit: ${state.sickBase} hari`;
+  summary.textContent = dict.settingsSummary(state.annBase, state.annCarry, state.sickBase);
   if(isMobile){
     body.classList.remove("desktop-collapsed");
     summary.style.display = "none";
   } else {
     body.classList.toggle("desktop-collapsed", !settingsExpandedDesktop);
     summary.style.display = settingsExpandedDesktop ? "none" : "block";
-    btn.textContent = settingsExpandedDesktop ? "Tutup" : "Ubah";
+    btn.textContent = settingsExpandedDesktop ? dict.closeBtn : dict.editBtn;
   }
 }
 
 function render(){
+  const dict = t();
+  applyLanguage();
+
   document.getElementById("annBase").value = state.annBase;
   document.getElementById("annCarry").value = state.annCarry;
   document.getElementById("sickBase").value = state.sickBase;
   document.getElementById("userName").value = state.userName || "";
-  document.getElementById("pageTitle").textContent = state.userName ? "🗓️ Cuti 2027 — " + state.userName : "🗓️ Cuti 2027";
+  document.getElementById("pageTitle").textContent = state.userName
+    ? `${dict.appTitle} — ${state.userName}`
+    : dict.appTitle;
   renderSettingsVisibility();
 
   const totals = computeTotals();
@@ -951,49 +1199,50 @@ function render(){
 
   const upcomingParts = [];
   const annUpcomingTotal = totals.annualPool.upcomingTahunan + totals.annualPool.upcomingKecemasan;
-  if(annUpcomingTotal) upcomingParts.push(annUpcomingTotal+" hari tahunan/kecemasan");
-  if(totals.sakit.upcoming) upcomingParts.push(totals.sakit.upcoming+" hari sakit");
+  if(annUpcomingTotal) upcomingParts.push(dict.upcomingAnn(annUpcomingTotal));
+  if(totals.sakit.upcoming) upcomingParts.push(dict.upcomingSick(totals.sakit.upcoming));
   document.getElementById("upcomingHint").textContent = upcomingParts.length
-    ? "Akan datang (belum ditolak dari baki): " + upcomingParts.join(", ")
+    ? dict.upcomingPrefix + upcomingParts.join(", ")
     : "";
 
   const count = state.entries.length;
   document.getElementById("rekodBadge").textContent = count > 0 ? String(count) : "";
-  document.getElementById("listCount").textContent = count > 0 ? `${count} rekod` : "";
+  document.getElementById("listCount").textContent = count > 0 ? dict.listCount(count) : "";
 
   const list = document.getElementById("list");
   list.innerHTML = "";
   if(count===0){
-    list.innerHTML = '<div class="empty">Belum ada rekod cuti.</div>';
+    list.innerHTML = `<div class="empty">${escapeHtml(dict.emptyRecords)}</div>`;
   } else {
     const today = todayStr();
     const sorted = [...state.entries].sort((a,b)=> b.start.localeCompare(a.start));
     sorted.forEach(e=>{
       const passed = e.end < today;
       const holCount = Array.isArray(e.skippedHolidays) ? e.skippedHolidays.length : 0;
-      const holBadge = holCount > 0 ? ` · ${holCount} cuti umum dikecualikan` : "";
+      const holBadge = holCount > 0 ? dict.holExcluded(holCount) : "";
       const row = document.createElement("div");
       row.className = "entry";
       row.innerHTML = `
         <div class="entry-main">
-          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${TYPE_LABEL[e.type]}</span>
+          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${escapeHtml(dict.typeLabel[e.type])}</span>
           <div class="dates">${fmtDate(e.start)}${e.start!==e.end ? " – "+fmtDate(e.end) : ""}</div>
           ${e.note ? `<div class="note">${escapeHtml(e.note)}</div>` : ""}
-          <div class="status">${passed ? "Selesai — baki ditolak" : "Akan datang"}${holBadge}</div>
+          <div class="status">${escapeHtml((passed ? dict.statusPassed : dict.statusUpcoming) + holBadge)}</div>
         </div>
         <div class="entry-actions">
-          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${e.days} hari</span>
-          <button type="button" class="secondary" data-id="${e.id}">Padam</button>
+          <span class="tag" style="background:var(${TYPE_VAR[e.type]})">${escapeHtml(dict.daysLabel(e.days))}</span>
+          <button type="button" class="secondary" data-id="${e.id}">${escapeHtml(dict.deleteBtn)}</button>
         </div>`;
       list.appendChild(row);
     });
     list.querySelectorAll("button.secondary").forEach(btn=>{
       btn.addEventListener("click", ()=>{
-        showConfirm("Padam rekod cuti ini?", ()=>{
+        const curDict = t();
+        showConfirm(curDict.confirmDelete, ()=>{
           state.entries = state.entries.filter(e=>e.id!==btn.dataset.id);
           save(); render();
-          showToast("Rekod dipadam");
-        });
+          showToast(t().toastDeleted);
+        }, curDict.deleteBtn);
       });
     });
   }
@@ -1002,9 +1251,10 @@ function render(){
 }
 
 function renderMonthPills(){
+  const dict = t();
   const pills = document.getElementById("monthPills");
   pills.innerHTML = "";
-  MONTH_NAMES.forEach((name, idx)=>{
+  dict.monthNames.forEach((name, idx)=>{
     const b = document.createElement("button");
     b.type = "button";
     b.className = "mpill" + (idx === selectedMonth ? " active" : "");
@@ -1020,6 +1270,7 @@ function renderMonthPills(){
 }
 
 function renderCalendar(){
+  const dict = t();
   const today = todayStr();
   const leaveMap = {};
   state.entries.forEach(e=>{
@@ -1029,7 +1280,7 @@ function renderCalendar(){
     });
   });
 
-  const dowNames = ["A","I","S","R","K","J","S"];
+  const dowNames = dict.dowNames;
   const cal = document.getElementById("calyear");
   const nav = document.getElementById("calMonthNav");
   const modeBtn = document.getElementById("calModeBtn");
@@ -1037,8 +1288,8 @@ function renderCalendar(){
 
   cal.classList.toggle("single-month", calSingleMonth);
   nav.style.display = calSingleMonth ? "block" : "none";
-  modeBtn.textContent = calSingleMonth ? "Semua Bulan" : "1 Bulan";
-  document.getElementById("calMonthLabel").textContent = `${MONTH_FULL[selectedMonth]} ${YEAR}`;
+  modeBtn.textContent = calSingleMonth ? dict.allMonths : dict.oneMonth;
+  document.getElementById("calMonthLabel").textContent = `${dict.monthFull[selectedMonth]} ${YEAR}`;
   if(calSingleMonth) renderMonthPills();
 
   cal.innerHTML = "";
@@ -1050,13 +1301,13 @@ function renderCalendar(){
     const startDow = first.getDay();
     const monthDiv = document.createElement("div");
     monthDiv.className = "month";
-    let html = `<h3>${MONTH_NAMES[m]} ${YEAR}</h3><div class="mgrid">`;
+    let html = `<h3>${dict.monthNames[m]} ${YEAR}</h3><div class="mgrid">`;
     dowNames.forEach(d=> html += `<div class="dow">${d}</div>`);
     for(let i=0;i<startDow;i++) html += `<div class="day"></div>`;
     for(let day=1; day<=daysInMonth; day++){
       const ds = YEAR+"-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
       const type = leaveMap[ds];
-      const holidayName = HOLIDAYS_2027[ds];
+      const holidayName = getHolidayName(ds);
       const bgStyle = type ? `background:var(${TYPE_VAR[type]});color:#fff;font-weight:700;` : "";
       const cls = ["day", holidayName ? "holiday" : "", ds === today ? "today" : ""].filter(Boolean).join(" ");
       const dataHol = holidayName ? ` data-holiday="${escapeHtml(holidayName)}" data-date="${ds}"` : "";
@@ -1076,12 +1327,12 @@ function renderCalendar(){
   holList.innerHTML = "";
   if(calSingleMonth){
     const prefix = YEAR + "-" + String(selectedMonth+1).padStart(2,"0") + "-";
-    const items = Object.entries(HOLIDAYS_2027).filter(([d])=> d.startsWith(prefix));
+    const items = Object.keys(HOLIDAYS_2027).filter(d=> d.startsWith(prefix));
     if(items.length){
-      items.forEach(([d, name])=>{
+      items.forEach(d=>{
         const div = document.createElement("div");
         div.className = "hol-item";
-        div.innerHTML = `<span class="dot" style="background:var(--holiday)"></span><strong>${fmtDate(d)}</strong><span>${escapeHtml(name)}</span>`;
+        div.innerHTML = `<span class="dot" style="background:var(--holiday)"></span><strong>${fmtDate(d)}</strong><span>${escapeHtml(getHolidayName(d))}</span>`;
         holList.appendChild(div);
       });
     }
@@ -1097,7 +1348,7 @@ function showModal(msg){
   okBtn.style.background = "var(--accent)";
   document.getElementById("modalOverlay").classList.add("show");
 }
-function showConfirm(msg, onConfirm, actionText = "Padam", actionColor = "var(--danger)"){
+function showConfirm(msg, onConfirm, actionText = t().deleteBtn, actionColor = "var(--danger)"){
   confirmAction = onConfirm;
   confirmLabel = actionText;
   confirmColor = actionColor;
@@ -1130,6 +1381,14 @@ document.getElementById("userName").addEventListener("change", e=>{ state.userNa
 document.getElementById("settingsToggleBtn").addEventListener("click", ()=>{
   settingsExpandedDesktop = !settingsExpandedDesktop;
   renderSettingsVisibility();
+});
+
+document.querySelectorAll("[data-lang-opt]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    state.lang = btn.dataset.langOpt === "en" ? "en" : "ms";
+    save();
+    render();
+  });
 });
 
 document.querySelectorAll("[data-theme-opt]").forEach(btn=>{
@@ -1198,18 +1457,21 @@ document.getElementById("exportJsonBtn").addEventListener("click", ()=>{
   };
   const stamp = todayStr();
   triggerDownload(JSON.stringify(payload, null, 2), `cuti-2027-sandaran-${stamp}.json`, "application/json");
-  showToast("✓ Sandaran JSON dimuat turun");
+  showToast(t().toastJsonExported);
 });
 
 document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
+  const dict = t();
   const today = todayStr();
-  const headers = ["Jenis Cuti", "Tarikh Mula", "Tarikh Akhir", "Bilangan Hari", "Status", "Cuti Umum Dikecualikan", "Catatan"];
+  const headers = dict.csvHeaders;
   const sorted = [...state.entries].sort((a,b)=> a.start.localeCompare(b.start));
   const rows = sorted.map(e=>{
-    const status = e.end < today ? "Selesai" : "Akan datang";
-    const hols = Array.isArray(e.skippedHolidays) ? e.skippedHolidays.join("; ") : "";
+    const status = e.end < today ? dict.statusPassedCsv : dict.statusUpcomingCsv;
+    const hols = Array.isArray(e.skippedHolidays)
+      ? e.skippedHolidays.map(item => HOLIDAYS_2027[item] ? getHolidayName(item) : item).join("; ")
+      : "";
     return [
-      TYPE_LABEL[e.type] || e.type,
+      dict.typeLabel[e.type] || e.type,
       e.start,
       e.end,
       e.days,
@@ -1221,7 +1483,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
   const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
   const stamp = todayStr();
   triggerDownload(csvContent, `rekod-cuti-2027-${stamp}.csv`, "text/csv;charset=utf-8;");
-  showToast("✓ Fail CSV dimuat turun");
+  showToast(dict.toastCsvExported);
 });
 
 const importFileInput = document.getElementById("importFileInput");
@@ -1231,6 +1493,7 @@ document.getElementById("importJsonBtn").addEventListener("click", ()=>{
 });
 
 importFileInput.addEventListener("change", (e)=>{
+  const dict = t();
   const file = e.target.files && e.target.files[0];
   if(!file) return;
   const reader = new FileReader();
@@ -1239,7 +1502,7 @@ importFileInput.addEventListener("change", (e)=>{
       const parsed = JSON.parse(String(reader.result));
       const incoming = parsed && parsed.data ? parsed.data : parsed;
       if(!incoming || !Array.isArray(incoming.entries)){
-        showModal("Format fail JSON tidak sah.");
+        showModal(dict.errInvalidJson);
         return;
       }
       const validTypes = new Set(["tahunan", "sakit", "kecemasan"]);
@@ -1256,24 +1519,25 @@ importFileInput.addEventListener("change", (e)=>{
         }));
 
       showConfirm(
-        `Gantikan data semasa dengan ${cleanedEntries.length} rekod daripada fail sandaran ini?`,
+        dict.confirmImport(cleanedEntries.length),
         ()=>{
           state.userName = typeof incoming.userName === "string" ? incoming.userName : "";
           state.annBase = Number(incoming.annBase) >= 0 ? Number(incoming.annBase) : 18;
           state.annCarry = Number(incoming.annCarry) >= 0 ? Number(incoming.annCarry) : 5;
           state.sickBase = Number(incoming.sickBase) >= 0 ? Number(incoming.sickBase) : 14;
           state.theme = incoming.theme === "midnight" ? "midnight" : "white-glass";
+          state.lang = incoming.lang === "en" ? "en" : "ms";
           state.entries = cleanedEntries;
           save();
           applyTheme();
           render();
-          showToast("✓ Data berjaya diimport");
+          showToast(t().toastImported);
         },
-        "Import",
+        dict.importBtn,
         "var(--accent)"
       );
     }catch(err){
-      showModal("Gagal membaca fail JSON. Pastikan fail tidak rosak.");
+      showModal(dict.errReadJson);
     }
   };
   reader.readAsText(file);
@@ -1302,12 +1566,13 @@ halfDayEl.addEventListener("change", ()=>{
 });
 
 document.getElementById("addBtn").addEventListener("click", ()=>{
+  const dict = t();
   const type = document.getElementById("typeInput").value;
   const start = startDateEl.value;
   let end = endDateEl.value || start;
   const note = document.getElementById("noteInput").value.trim();
   const isHalf = halfDayEl.checked;
-  if(!start){ showModal("Sila isi tarikh mula."); return; }
+  if(!start){ showModal(dict.errNoStart); return; }
 
   let days = 0;
   let skippedHolidays = [];
@@ -1316,11 +1581,11 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
     end = start;
     const d = new Date(start+"T00:00:00").getDay();
     if(d===0 || d===6){
-      showModal("Tarikh separuh hari jatuh pada hujung minggu.");
+      showModal(dict.errHalfWeekend);
       return;
     }
     if(HOLIDAYS_2027[start]){
-      showModal(`Tarikh ini jatuh pada cuti umum (${HOLIDAYS_2027[start]}).`);
+      showModal(dict.errHalfHoliday(getHolidayName(start)));
       return;
     }
     days = 0.5;
@@ -1331,7 +1596,7 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
   }
 
   if(days <= 0){
-    showModal("Julat tarikh tidak sah atau jatuh pada hujung minggu / cuti umum.");
+    showModal(dict.errInvalidRange);
     return;
   }
 
@@ -1353,8 +1618,7 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
   document.getElementById("noteInput").value = "";
   halfDayEl.checked = false;
 
-  const extraNote = skippedHolidays.length ? ` (${skippedHolidays.length} cuti umum dikecualikan)` : "";
-  showToast(`✓ Rekod ${days} hari ditambah${extraNote}`);
+  showToast(dict.toastAdded(days, skippedHolidays.length));
 });
 
 window.addEventListener("resize", renderSettingsVisibility);
