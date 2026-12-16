@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Cuti 2027</title>
-<meta name="claude:search" content="Peribadi, offline app rekod & kira baki cuti tahunan 2027: cuti tahunan (18 hari + bawa hadapan 5 hari), cuti sakit (14 hari), dan cuti kecemasan tanpa had. Baki hanya ditolak selepas tarikh cuti berlalu; cuti akan datang dipapar berasingan. Termasuk kalendar tahun 2027 penuh dengan hari cuti ditanda ikut warna jenis cuti. Seperti buku rekod cuti pekerja ringkas.">
+<title>MYCUTI</title>
+<meta name="claude:search" content="Peribadi, offline app rekod & kira baki cuti tahunan 2027-2031: cuti tahunan (18 hari + bawa hadapan 5 hari), cuti sakit (14 hari), dan cuti kecemasan tanpa had. Baki hanya ditolak selepas tarikh cuti berlalu; cuti akan datang dipapar berasingan. Termasuk kalendar 5 tahun (2027-2031) dengan hari cuti ditanda ikut warna jenis cuti serta sokongan dwibahasa.">
 <style>
 :root,
 :root[data-theme="white-glass"]{
@@ -295,6 +295,40 @@ button.ghost{
   font-size:.82rem;
 }
 
+.year-pills,
+.month-pills{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding-bottom:8px;
+  margin-bottom:8px;
+  scrollbar-width:none;
+}
+.year-pills::-webkit-scrollbar,
+.month-pills::-webkit-scrollbar{display:none;}
+.ypill,
+.mpill{
+  background:var(--surface-sub);
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:999px;
+  min-height:34px;
+  padding:5px 12px;
+  font-size:.76rem;
+  font-weight:600;
+  flex-shrink:0;
+}
+.ypill{
+  font-weight:700;
+  padding:5px 13px;
+}
+.ypill.active,
+.mpill.active{
+  background:var(--accent);
+  color:var(--accent-text);
+  border-color:transparent;
+}
+
 .tcards{display:grid;grid-template-columns:1fr;gap:10px;}
 @media(min-width:620px){
   .tcards{grid-template-columns:1.3fr 1fr;}
@@ -390,33 +424,8 @@ button.ghost{
 .cal-month-label{
   font-size:.95rem;
   font-weight:700;
-  min-width:96px;
+  min-width:110px;
   text-align:center;
-}
-.month-pills{
-  display:flex;
-  gap:6px;
-  overflow-x:auto;
-  padding-bottom:8px;
-  margin-bottom:8px;
-  scrollbar-width:none;
-}
-.month-pills::-webkit-scrollbar{display:none;}
-.mpill{
-  background:var(--surface-sub);
-  color:var(--muted);
-  border:1px solid var(--line);
-  border-radius:999px;
-  min-height:34px;
-  padding:5px 12px;
-  font-size:.76rem;
-  font-weight:600;
-  flex-shrink:0;
-}
-.mpill.active{
-  background:var(--accent);
-  color:var(--accent-text);
-  border-color:transparent;
 }
 
 .calyear{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;}
@@ -616,8 +625,8 @@ button.ghost{
 <div class="wrap">
   <div class="topbar">
     <div class="title-col">
-      <h1 id="pageTitle">🗓️ Cuti 2027</h1>
-      <div class="sub" data-i18n="appSub">Rekod & baki cuti peribadi 2027</div>
+      <h1 id="pageTitle">🗓️ MYCUTI</h1>
+      <div class="sub" data-i18n="appSub">Rekod & baki cuti peribadi (2027–2031)</div>
     </div>
     <div class="topbar-controls">
       <div class="pill-switch" id="langSwitch" role="group" aria-label="Pilih bahasa">
@@ -634,7 +643,11 @@ button.ghost{
   <!-- TAB: UTAMA -->
   <section data-tab-panel="utama" class="tab-active">
     <div class="card">
-      <h2 data-i18n="balanceSummary">Ringkasan Baki</h2>
+      <h2>
+        <span data-i18n="balanceSummary">Ringkasan Baki</span>
+        <span class="settings-summary" id="balanceYearBadge">2027</span>
+      </h2>
+      <div class="year-pills" id="homeYearPills"></div>
       <div class="tcards">
         <div class="tcard" style="--c:var(--annual)">
           <div class="ttl" data-i18n="annualTitle">CUTI TAHUNAN (termasuk kecemasan)</div>
@@ -671,8 +684,8 @@ button.ghost{
         </div>
       </div>
       <div class="row row-dates" style="margin-top:10px;">
-        <div class="field"><label for="startDate" data-i18n="startDateLabel">Tarikh Mula</label><input type="date" id="startDate" min="2027-01-01" max="2027-12-31"></div>
-        <div class="field"><label for="endDate" data-i18n="endDateLabel">Tarikh Akhir</label><input type="date" id="endDate" min="2027-01-01" max="2027-12-31"></div>
+        <div class="field"><label for="startDate" data-i18n="startDateLabel">Tarikh Mula</label><input type="date" id="startDate" min="2027-01-01" max="2031-12-31"></div>
+        <div class="field"><label for="endDate" data-i18n="endDateLabel">Tarikh Akhir</label><input type="date" id="endDate" min="2027-01-01" max="2031-12-31"></div>
       </div>
       <div class="row" style="margin-top:10px;">
         <div class="field">
@@ -692,6 +705,7 @@ button.ghost{
   <section data-tab-panel="rekod">
     <div class="card">
       <h2><span data-i18n="recordsTitle">Senarai Rekod</span> <span class="settings-summary" id="listCount"></span></h2>
+      <div class="year-pills" id="recordFilterPills"></div>
       <div id="list"></div>
     </div>
   </section>
@@ -700,9 +714,11 @@ button.ghost{
   <section data-tab-panel="kalendar">
     <div class="card">
       <h2>
-        <span data-i18n="calendarTitle">Kalendar 2027</span>
+        <span id="calendarHeading">Kalendar 2027</span>
         <button type="button" class="ghost" id="calModeBtn">Semua Bulan</button>
       </h2>
+
+      <div class="year-pills" id="calYearPills"></div>
 
       <div id="calMonthNav">
         <div class="cal-controls">
@@ -724,7 +740,7 @@ button.ghost{
         <span><span class="dot" style="background:var(--emer)"></span><span data-i18n="emergencyShort">Kecemasan</span></span>
         <span><span class="dot" style="background:var(--holiday)"></span><span data-i18n="holidayLegend">Cuti Umum (Selangor)</span></span>
       </div>
-      <div class="hint" data-i18n="calendarHint">Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.</div>
+      <div class="hint" id="calendarHint"></div>
     </div>
   </section>
 
@@ -732,12 +748,13 @@ button.ghost{
   <section data-tab-panel="tetapan">
     <div class="card">
       <h2>
-        <span data-i18n="settingsTitle">Tetapan Kelayakan</span>
+        <span id="settingsHeading">Tetapan Kelayakan</span>
         <button type="button" class="settings-toggle" id="settingsToggleBtn">Ubah</button>
       </h2>
       <div id="settingsSummary" class="settings-summary"></div>
       <div id="settingsBody">
-        <div class="row" style="margin-top:8px;">
+        <div class="year-pills" id="settingsYearPills" style="margin-top:8px;"></div>
+        <div class="row" style="margin-top:4px;">
           <div class="field"><label for="userName" data-i18n="nameLabel">Nama</label><input type="text" id="userName" placeholder="Nama anda"></div>
         </div>
         <div class="row" style="margin-top:10px;">
@@ -791,15 +808,18 @@ button.ghost{
 </div>
 
 <script>
-const KEY = "cuti_data_2027_v1";
-const YEAR = 2027;
+const KEY = "mycuti_data_v1";
+const LEGACY_KEY = "cuti_data_2027_v1";
+const YEARS = [2027, 2028, 2029, 2030, 2031];
+const MIN_DATE = `${YEARS[0]}-01-01`;
+const MAX_DATE = `${YEARS[YEARS.length - 1]}-12-31`;
 const TYPE_VAR = {tahunan:"--annual", sakit:"--sick", kecemasan:"--emer"};
 
 const I18N = {
   ms: {
-    docTitle: "Cuti 2027",
-    appTitle: "🗓️ Cuti 2027",
-    appSub: "Rekod & baki cuti peribadi 2027",
+    docTitle: "MYCUTI",
+    appTitle: "🗓️ MYCUTI",
+    appSub: "Rekod & baki cuti peribadi (2027–2031)",
     langAria: "Pilih bahasa",
     themeAria: "Pilih tema",
     navAria: "Navigasi utama",
@@ -830,13 +850,15 @@ const I18N = {
     applyHint: "Sabtu, Ahad & cuti umum (Selangor) tidak dikira. Baki hanya ditolak selepas tarikh cuti berlalu.",
     addBtn: "+ Tambah Rekod",
     recordsTitle: "Senarai Rekod",
+    allYears: "Semua",
     emptyRecords: "Belum ada rekod cuti.",
-    calendarTitle: "Kalendar 2027",
+    calendarTitle: (y) => `Kalendar ${y}`,
     allMonths: "Semua Bulan",
     oneMonth: "1 Bulan",
     holidayLegend: "Cuti Umum (Selangor)",
-    calendarHint: "Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.",
-    settingsTitle: "Tetapan Kelayakan",
+    calendarHint2027: "Cuti umum Persekutuan & Selangor 2027. Cuti ganti untuk hari yang jatuh Ahad/Jumaat tidak dikira secara automatik — sila semak takwim rasmi negeri.",
+    calendarHintFuture: (y) => `Cuti umum tetap Persekutuan & Selangor ${y} telah ditanda. Cuti perayaan/keagamaan berubah setiap tahun dan cuti ganti belum diisytihar — sila rujuk takwim rasmi tahun ${y}.`,
+    settingsTitle: (y) => `Tetapan Kelayakan (${y})`,
     editBtn: "Ubah",
     closeBtn: "Tutup",
     nameLabel: "Nama",
@@ -869,6 +891,7 @@ const I18N = {
     errInvalidJson: "Format fail JSON tidak sah.",
     errReadJson: "Gagal membaca fail JSON. Pastikan fail tidak rosak.",
     errNoStart: "Sila isi tarikh mula.",
+    errYearRange: `Tarikh mesti dalam julat tahun ${YEARS[0]} hingga ${YEARS[YEARS.length - 1]}.`,
     errHalfWeekend: "Tarikh separuh hari jatuh pada hujung minggu.",
     errInvalidRange: "Julat tarikh tidak sah atau jatuh pada hujung minggu / cuti umum.",
     errHalfHoliday: (name) => `Tarikh ini jatuh pada cuti umum (${name}).`,
@@ -883,7 +906,7 @@ const I18N = {
     listCount: (n) => `${n} rekod`,
     daysLabel: (n) => `${n} hari`,
     holExcluded: (n) => ` · ${n} cuti umum dikecualikan`,
-    settingsSummary: (b, c, s) => `Tahunan: ${b} + ${c} hari · Sakit: ${s} hari`,
+    settingsSummary: (y, b, c, s) => `${y} · Tahunan: ${b} + ${c} hari · Sakit: ${s} hari`,
     csvHeaders: ["Jenis Cuti", "Tarikh Mula", "Tarikh Akhir", "Bilangan Hari", "Status", "Cuti Umum Dikecualikan", "Catatan"],
     locale: "ms-MY",
     monthNames: ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"],
@@ -892,9 +915,9 @@ const I18N = {
     typeLabel: { tahunan:"Cuti Tahunan", sakit:"Cuti Sakit", kecemasan:"Cuti Kecemasan" }
   },
   en: {
-    docTitle: "Leave 2027",
-    appTitle: "🗓️ Leave 2027",
-    appSub: "Personal 2027 leave record & balance",
+    docTitle: "MYCUTI",
+    appTitle: "🗓️ MYCUTI",
+    appSub: "Personal leave record & balance (2027–2031)",
     langAria: "Choose language",
     themeAria: "Choose theme",
     navAria: "Main navigation",
@@ -925,13 +948,15 @@ const I18N = {
     applyHint: "Saturdays, Sundays & public holidays (Selangor) are excluded. Balance is only deducted after the leave date passes.",
     addBtn: "+ Add Record",
     recordsTitle: "Leave Records",
+    allYears: "All",
     emptyRecords: "No leave records yet.",
-    calendarTitle: "2027 Calendar",
+    calendarTitle: (y) => `${y} Calendar`,
     allMonths: "All Months",
     oneMonth: "1 Month",
     holidayLegend: "Public Holiday (Selangor)",
-    calendarHint: "Federal & Selangor 2027 public holidays. Replacement holidays falling on Sunday/Friday are not calculated automatically — please check the official state calendar.",
-    settingsTitle: "Entitlement Settings",
+    calendarHint2027: "Federal & Selangor 2027 public holidays. Replacement holidays falling on Sunday/Friday are not calculated automatically — please check the official state calendar.",
+    calendarHintFuture: (y) => `Fixed Federal & Selangor ${y} public holidays are marked. Movable festive/religious dates and replacement holidays are subject to the official ${y} gazette.`,
+    settingsTitle: (y) => `Entitlement Settings (${y})`,
     editBtn: "Edit",
     closeBtn: "Close",
     nameLabel: "Name",
@@ -964,6 +989,7 @@ const I18N = {
     errInvalidJson: "Invalid JSON file format.",
     errReadJson: "Failed to read JSON file. Please make sure the file is not corrupted.",
     errNoStart: "Please select a start date.",
+    errYearRange: `Dates must be between ${YEARS[0]} and ${YEARS[YEARS.length - 1]}.`,
     errHalfWeekend: "The half-day date falls on a weekend.",
     errInvalidRange: "Invalid date range or it falls on weekends / public holidays.",
     errHalfHoliday: (name) => `This date falls on a public holiday (${name}).`,
@@ -979,7 +1005,7 @@ const I18N = {
     listCount: (n) => `${n} ${n === 1 ? "record" : "records"}`,
     daysLabel: (n) => `${n} ${n <= 1 ? "day" : "days"}`,
     holExcluded: (n) => ` · ${n} public ${n === 1 ? "holiday" : "holidays"} excluded`,
-    settingsSummary: (b, c, s) => `Annual: ${b} + ${c} days · Sick: ${s} days`,
+    settingsSummary: (y, b, c, s) => `${y} · Annual: ${b} + ${c} days · Sick: ${s} days`,
     csvHeaders: ["Leave Type", "Start Date", "End Date", "Days", "Status", "Excluded Public Holidays", "Notes"],
     locale: "en-GB",
     monthNames: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -989,7 +1015,7 @@ const I18N = {
   }
 };
 
-// Cuti umum Persekutuan & Selangor 2027 / Federal & Selangor 2027 Public Holidays
+// Cuti umum penuh 2027 (Persekutuan & Selangor)
 const HOLIDAYS_2027 = {
   "2027-01-01": { ms: "Tahun Baharu", en: "New Year's Day" },
   "2027-01-22": { ms: "Thaipusam", en: "Thaipusam" },
@@ -1011,10 +1037,68 @@ const HOLIDAYS_2027 = {
   "2027-12-25": { ms: "Hari Krismas", en: "Christmas Day" }
 };
 
-let state = { userName:"", annBase:18, annCarry:5, sickBase:14, theme:"white-glass", lang:"ms", entries: [] };
+function dateToStr(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function getFirstMondayOfJune(year){
+  const d = new Date(year, 5, 1);
+  const offset = (1 - d.getDay() + 7) % 7;
+  d.setDate(1 + offset);
+  return dateToStr(d);
+}
+
+// Jana peta cuti umum bagi setiap tahun (2027–2031)
+const HOLIDAYS_BY_YEAR = {};
+YEARS.forEach(y=>{
+  if(y === 2027){
+    HOLIDAYS_BY_YEAR[y] = HOLIDAYS_2027;
+    return;
+  }
+  const map = {};
+  map[`${y}-01-01`] = { ms: "Tahun Baharu", en: "New Year's Day" };
+  map[`${y}-05-01`] = { ms: "Hari Pekerja", en: "Labour Day" };
+  map[getFirstMondayOfJune(y)] = { ms: "Hari Keputeraan Yang di-Pertuan Agong", en: "Yang di-Pertuan Agong's Birthday" };
+  map[`${y}-08-31`] = { ms: "Hari Kebangsaan", en: "National Day" };
+  map[`${y}-09-16`] = { ms: "Hari Malaysia", en: "Malaysia Day" };
+  map[`${y}-12-11`] = { ms: "Hari Keputeraan Sultan Selangor", en: "Sultan of Selangor's Birthday" };
+  map[`${y}-12-25`] = { ms: "Hari Krismas", en: "Christmas Day" };
+  HOLIDAYS_BY_YEAR[y] = map;
+});
+
+function getHolidayObj(dateStr){
+  const y = Number(dateStr.slice(0, 4));
+  const map = HOLIDAYS_BY_YEAR[y];
+  return map ? map[dateStr] : null;
+}
+
+function getHolidayName(dateStr){
+  const h = getHolidayObj(dateStr);
+  if(!h) return "";
+  return h[state.lang === "en" ? "en" : "ms"];
+}
+
+function defaultQuota(){
+  return { annBase: 18, annCarry: 5, sickBase: 14 };
+}
+
+let state = {
+  userName: "",
+  annBase: 18,
+  annCarry: 5,
+  sickBase: 14,
+  yearQuotas: {},
+  theme: "white-glass",
+  lang: "ms",
+  entries: []
+};
+
+const now = new Date();
+let activeYear = YEARS.includes(now.getFullYear()) ? now.getFullYear() : YEARS[0];
+let recordFilterYear = "all";
 let activeTab = "utama";
 let calSingleMonth = window.innerWidth <= 640;
-let selectedMonth = (new Date().getFullYear() === YEAR) ? new Date().getMonth() : 0;
+let selectedMonth = YEARS.includes(now.getFullYear()) ? now.getMonth() : 0;
 let settingsExpandedDesktop = false;
 let confirmAction = null;
 let confirmLabel = "Padam";
@@ -1025,28 +1109,42 @@ function t(){
   return I18N[state.lang === "en" ? "en" : "ms"];
 }
 
-function getHolidayName(dateStr){
-  const h = HOLIDAYS_2027[dateStr];
-  if(!h) return "";
-  return h[state.lang === "en" ? "en" : "ms"];
+function getQuota(year){
+  const q = state.yearQuotas && state.yearQuotas[year];
+  if(q){
+    return {
+      annBase: Number(q.annBase) >= 0 ? Number(q.annBase) : 18,
+      annCarry: Number(q.annCarry) >= 0 ? Number(q.annCarry) : 5,
+      sickBase: Number(q.sickBase) >= 0 ? Number(q.sickBase) : 14
+    };
+  }
+  return {
+    annBase: Number(state.annBase) >= 0 ? Number(state.annBase) : 18,
+    annCarry: Number(state.annCarry) >= 0 ? Number(state.annCarry) : 5,
+    sickBase: Number(state.sickBase) >= 0 ? Number(state.sickBase) : 14
+  };
+}
+
+function setQuotaField(year, field, val){
+  if(!state.yearQuotas || typeof state.yearQuotas !== "object") state.yearQuotas = {};
+  if(!state.yearQuotas[year]) state.yearQuotas[year] = getQuota(year);
+  state.yearQuotas[year][field] = val;
+  if(year === YEARS[0]) state[field] = val;
 }
 
 function load(){
   try{
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY);
     if(raw) state = Object.assign(state, JSON.parse(raw));
     if(state.theme !== "midnight") state.theme = "white-glass";
     if(state.lang !== "en") state.lang = "ms";
+    if(!state.yearQuotas || typeof state.yearQuotas !== "object") state.yearQuotas = {};
     if(!Array.isArray(state.entries)) state.entries = [];
   }catch(e){ console.error("load failed", e); }
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }
   catch(e){ console.error("save failed", e); }
-}
-
-function dateToStr(d){
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
 function todayStr(){
@@ -1056,7 +1154,7 @@ function todayStr(){
 function isNonWorkingDay(dateStr){
   const d = new Date(dateStr+"T00:00:00");
   const day = d.getDay();
-  return day === 0 || day === 6 || Boolean(HOLIDAYS_2027[dateStr]);
+  return day === 0 || day === 6 || Boolean(getHolidayObj(dateStr));
 }
 
 function analyzeRange(startStr, endStr){
@@ -1070,7 +1168,7 @@ function analyzeRange(startStr, endStr){
     const ds = dateToStr(d);
     const day = d.getDay();
     if(day !== 0 && day !== 6){
-      if(HOLIDAYS_2027[ds]){
+      if(getHolidayObj(ds)){
         skippedHolidays.push(ds);
       } else {
         workdays++;
@@ -1138,31 +1236,74 @@ function applyLanguage(){
   document.getElementById("userName").placeholder = dict.namePlaceholder;
 }
 
-function computeTotals(){
+function computeTotals(year){
   const today = todayStr();
+  const q = getQuota(year);
+  const yearPrefix = `${year}-`;
   const totals = {
-    annualPool:{total: state.annBase + state.annCarry, usedTahunan:0, usedKecemasan:0, upcomingTahunan:0, upcomingKecemasan:0},
-    sakit:{total: state.sickBase, used:0, upcoming:0}
+    annualPool:{total: q.annBase + q.annCarry, usedTahunan:0, usedKecemasan:0, upcomingTahunan:0, upcomingKecemasan:0},
+    sakit:{total: q.sickBase, used:0, upcoming:0}
   };
+
   state.entries.forEach(e=>{
-    if(e.type==='sakit'){
-      if(e.end < today) totals.sakit.used += e.days; else totals.sakit.upcoming += e.days;
-      return;
+    const startYear = Number(e.start.slice(0, 4));
+    const endYear = Number(e.end.slice(0, 4));
+    if(endYear < year || startYear > year) return;
+
+    let usedDays = 0;
+    let upcomingDays = 0;
+
+    if(startYear === year && endYear === year){
+      if(e.end < today) usedDays = e.days;
+      else upcomingDays = e.days;
+    } else if(e.days === 0.5){
+      if(e.start.startsWith(yearPrefix)){
+        if(e.end < today) usedDays = 0.5;
+        else upcomingDays = 0.5;
+      }
+    } else {
+      datesInRange(e.start, e.end).forEach(ds=>{
+        if(!ds.startsWith(yearPrefix) || isNonWorkingDay(ds)) return;
+        if(ds < today) usedDays += 1;
+        else upcomingDays += 1;
+      });
     }
-    const key = e.type==='kecemasan' ? 'Kecemasan' : 'Tahunan';
-    if(e.end < today) totals.annualPool['used'+key] += e.days;
-    else totals.annualPool['upcoming'+key] += e.days;
+
+    if(e.type === "sakit"){
+      totals.sakit.used += usedDays;
+      totals.sakit.upcoming += upcomingDays;
+    } else {
+      const key = e.type === "kecemasan" ? "Kecemasan" : "Tahunan";
+      totals.annualPool["used"+key] += usedDays;
+      totals.annualPool["upcoming"+key] += upcomingDays;
+    }
   });
+
   return totals;
+}
+
+function renderYearPills(containerId, currentVal, onSelect, includeAll = false){
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  const items = includeAll ? ["all", ...YEARS] : YEARS;
+  items.forEach(val=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ypill" + (currentVal === val ? " active" : "");
+    btn.textContent = val === "all" ? t().allYears : String(val);
+    btn.addEventListener("click", ()=> onSelect(val));
+    el.appendChild(btn);
+  });
 }
 
 function renderSettingsVisibility(){
   const dict = t();
+  const q = getQuota(activeYear);
   const isMobile = window.innerWidth <= 640;
   const body = document.getElementById("settingsBody");
   const summary = document.getElementById("settingsSummary");
   const btn = document.getElementById("settingsToggleBtn");
-  summary.textContent = dict.settingsSummary(state.annBase, state.annCarry, state.sickBase);
+  summary.textContent = dict.settingsSummary(activeYear, q.annBase, q.annCarry, q.sickBase);
   if(isMobile){
     body.classList.remove("desktop-collapsed");
     summary.style.display = "none";
@@ -1173,20 +1314,37 @@ function renderSettingsVisibility(){
   }
 }
 
+function setActiveYear(y){
+  activeYear = y;
+  render();
+}
+
 function render(){
   const dict = t();
   applyLanguage();
 
-  document.getElementById("annBase").value = state.annBase;
-  document.getElementById("annCarry").value = state.annCarry;
-  document.getElementById("sickBase").value = state.sickBase;
+  const q = getQuota(activeYear);
+  document.getElementById("annBase").value = q.annBase;
+  document.getElementById("annCarry").value = q.annCarry;
+  document.getElementById("sickBase").value = q.sickBase;
   document.getElementById("userName").value = state.userName || "";
   document.getElementById("pageTitle").textContent = state.userName
     ? `${dict.appTitle} — ${state.userName}`
     : dict.appTitle;
+  document.getElementById("balanceYearBadge").textContent = String(activeYear);
+  document.getElementById("settingsHeading").textContent = dict.settingsTitle(activeYear);
+
+  renderYearPills("homeYearPills", activeYear, setActiveYear, false);
+  renderYearPills("calYearPills", activeYear, setActiveYear, false);
+  renderYearPills("settingsYearPills", activeYear, setActiveYear, false);
+  renderYearPills("recordFilterPills", recordFilterYear, (val)=>{
+    recordFilterYear = val;
+    render();
+  }, true);
+
   renderSettingsVisibility();
 
-  const totals = computeTotals();
+  const totals = computeTotals(activeYear);
   const annUsedTotal = totals.annualPool.usedTahunan + totals.annualPool.usedKecemasan;
   document.getElementById("annTotal").textContent = totals.annualPool.total;
   document.getElementById("annUsedTahunan").textContent = totals.annualPool.usedTahunan;
@@ -1205,17 +1363,22 @@ function render(){
     ? dict.upcomingPrefix + upcomingParts.join(", ")
     : "";
 
-  const count = state.entries.length;
-  document.getElementById("rekodBadge").textContent = count > 0 ? String(count) : "";
-  document.getElementById("listCount").textContent = count > 0 ? dict.listCount(count) : "";
+  const totalCount = state.entries.length;
+  document.getElementById("rekodBadge").textContent = totalCount > 0 ? String(totalCount) : "";
+
+  const filteredEntries = recordFilterYear === "all"
+    ? state.entries
+    : state.entries.filter(e => Number(e.start.slice(0,4)) <= recordFilterYear && Number(e.end.slice(0,4)) >= recordFilterYear);
+
+  document.getElementById("listCount").textContent = filteredEntries.length > 0 ? dict.listCount(filteredEntries.length) : "";
 
   const list = document.getElementById("list");
   list.innerHTML = "";
-  if(count===0){
+  if(filteredEntries.length === 0){
     list.innerHTML = `<div class="empty">${escapeHtml(dict.emptyRecords)}</div>`;
   } else {
     const today = todayStr();
-    const sorted = [...state.entries].sort((a,b)=> b.start.localeCompare(a.start));
+    const sorted = [...filteredEntries].sort((a,b)=> b.start.localeCompare(a.start));
     sorted.forEach(e=>{
       const passed = e.end < today;
       const holCount = Array.isArray(e.skippedHolidays) ? e.skippedHolidays.length : 0;
@@ -1272,10 +1435,13 @@ function renderMonthPills(){
 function renderCalendar(){
   const dict = t();
   const today = todayStr();
+  const year = activeYear;
+  const yearPrefix = `${year}-`;
   const leaveMap = {};
   state.entries.forEach(e=>{
+    if(Number(e.end.slice(0,4)) < year || Number(e.start.slice(0,4)) > year) return;
     datesInRange(e.start, e.end).forEach(ds=>{
-      if(isNonWorkingDay(ds)) return;
+      if(!ds.startsWith(yearPrefix) || isNonWorkingDay(ds)) return;
       leaveMap[ds] = e.type;
     });
   });
@@ -1286,26 +1452,31 @@ function renderCalendar(){
   const modeBtn = document.getElementById("calModeBtn");
   const holList = document.getElementById("monthHolidays");
 
+  document.getElementById("calendarHeading").textContent = dict.calendarTitle(year);
+  document.getElementById("calendarHint").textContent = year === 2027
+    ? dict.calendarHint2027
+    : dict.calendarHintFuture(year);
+
   cal.classList.toggle("single-month", calSingleMonth);
   nav.style.display = calSingleMonth ? "block" : "none";
   modeBtn.textContent = calSingleMonth ? dict.allMonths : dict.oneMonth;
-  document.getElementById("calMonthLabel").textContent = `${dict.monthFull[selectedMonth]} ${YEAR}`;
+  document.getElementById("calMonthLabel").textContent = `${dict.monthFull[selectedMonth]} ${year}`;
   if(calSingleMonth) renderMonthPills();
 
   cal.innerHTML = "";
   const monthsToRender = calSingleMonth ? [selectedMonth] : [0,1,2,3,4,5,6,7,8,9,10,11];
 
   monthsToRender.forEach(m=>{
-    const first = new Date(YEAR, m, 1);
-    const daysInMonth = new Date(YEAR, m+1, 0).getDate();
+    const first = new Date(year, m, 1);
+    const daysInMonth = new Date(year, m+1, 0).getDate();
     const startDow = first.getDay();
     const monthDiv = document.createElement("div");
     monthDiv.className = "month";
-    let html = `<h3>${dict.monthNames[m]} ${YEAR}</h3><div class="mgrid">`;
+    let html = `<h3>${dict.monthNames[m]} ${year}</h3><div class="mgrid">`;
     dowNames.forEach(d=> html += `<div class="dow">${d}</div>`);
     for(let i=0;i<startDow;i++) html += `<div class="day"></div>`;
     for(let day=1; day<=daysInMonth; day++){
-      const ds = YEAR+"-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+      const ds = year+"-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
       const type = leaveMap[ds];
       const holidayName = getHolidayName(ds);
       const bgStyle = type ? `background:var(${TYPE_VAR[type]});color:#fff;font-weight:700;` : "";
@@ -1326,8 +1497,9 @@ function renderCalendar(){
 
   holList.innerHTML = "";
   if(calSingleMonth){
-    const prefix = YEAR + "-" + String(selectedMonth+1).padStart(2,"0") + "-";
-    const items = Object.keys(HOLIDAYS_2027).filter(d=> d.startsWith(prefix));
+    const prefix = year + "-" + String(selectedMonth+1).padStart(2,"0") + "-";
+    const yearHolMap = HOLIDAYS_BY_YEAR[year] || {};
+    const items = Object.keys(yearHolMap).filter(d=> d.startsWith(prefix)).sort();
     if(items.length){
       items.forEach(d=>{
         const div = document.createElement("div");
@@ -1373,10 +1545,22 @@ document.getElementById("modalOverlay").addEventListener("click", (e)=>{
   if(e.target.id==="modalOverlay") hideModal();
 });
 
-document.getElementById("annBase").addEventListener("change", e=>{ state.annBase = parseFloat(e.target.value)||0; save(); render(); });
-document.getElementById("annCarry").addEventListener("change", e=>{ state.annCarry = parseFloat(e.target.value)||0; save(); render(); });
-document.getElementById("sickBase").addEventListener("change", e=>{ state.sickBase = parseFloat(e.target.value)||0; save(); render(); });
-document.getElementById("userName").addEventListener("change", e=>{ state.userName = e.target.value.trim(); save(); render(); });
+document.getElementById("annBase").addEventListener("change", e=>{
+  setQuotaField(activeYear, "annBase", Math.max(0, parseFloat(e.target.value)||0));
+  save(); render();
+});
+document.getElementById("annCarry").addEventListener("change", e=>{
+  setQuotaField(activeYear, "annCarry", Math.max(0, parseFloat(e.target.value)||0));
+  save(); render();
+});
+document.getElementById("sickBase").addEventListener("change", e=>{
+  setQuotaField(activeYear, "sickBase", Math.max(0, parseFloat(e.target.value)||0));
+  save(); render();
+});
+document.getElementById("userName").addEventListener("change", e=>{
+  state.userName = e.target.value.trim();
+  save(); render();
+});
 
 document.getElementById("settingsToggleBtn").addEventListener("click", ()=>{
   settingsExpandedDesktop = !settingsExpandedDesktop;
@@ -1428,11 +1612,31 @@ document.getElementById("calModeBtn").addEventListener("click", ()=>{
   renderCalendar();
 });
 document.getElementById("prevMonthBtn").addEventListener("click", ()=>{
-  selectedMonth = (selectedMonth + 11) % 12;
+  if(selectedMonth === 0){
+    if(activeYear > YEARS[0]){
+      activeYear--;
+      selectedMonth = 11;
+      render();
+      return;
+    }
+    selectedMonth = 11;
+  } else {
+    selectedMonth--;
+  }
   renderCalendar();
 });
 document.getElementById("nextMonthBtn").addEventListener("click", ()=>{
-  selectedMonth = (selectedMonth + 1) % 12;
+  if(selectedMonth === 11){
+    if(activeYear < YEARS[YEARS.length - 1]){
+      activeYear++;
+      selectedMonth = 0;
+      render();
+      return;
+    }
+    selectedMonth = 0;
+  } else {
+    selectedMonth++;
+  }
   renderCalendar();
 });
 
@@ -1451,12 +1655,12 @@ function triggerDownload(content, filename, mimeType){
 
 document.getElementById("exportJsonBtn").addEventListener("click", ()=>{
   const payload = {
-    app: "Cuti 2027",
+    app: "MYCUTI",
     exportedAt: new Date().toISOString(),
     data: state
   };
   const stamp = todayStr();
-  triggerDownload(JSON.stringify(payload, null, 2), `cuti-2027-sandaran-${stamp}.json`, "application/json");
+  triggerDownload(JSON.stringify(payload, null, 2), `mycuti-sandaran-${stamp}.json`, "application/json");
   showToast(t().toastJsonExported);
 });
 
@@ -1468,7 +1672,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
   const rows = sorted.map(e=>{
     const status = e.end < today ? dict.statusPassedCsv : dict.statusUpcomingCsv;
     const hols = Array.isArray(e.skippedHolidays)
-      ? e.skippedHolidays.map(item => HOLIDAYS_2027[item] ? getHolidayName(item) : item).join("; ")
+      ? e.skippedHolidays.map(item => getHolidayObj(item) ? getHolidayName(item) : item).join("; ")
       : "";
     return [
       dict.typeLabel[e.type] || e.type,
@@ -1482,7 +1686,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
   });
   const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
   const stamp = todayStr();
-  triggerDownload(csvContent, `rekod-cuti-2027-${stamp}.csv`, "text/csv;charset=utf-8;");
+  triggerDownload(csvContent, `rekod-mycuti-${stamp}.csv`, "text/csv;charset=utf-8;");
   showToast(dict.toastCsvExported);
 });
 
@@ -1525,6 +1729,7 @@ importFileInput.addEventListener("change", (e)=>{
           state.annBase = Number(incoming.annBase) >= 0 ? Number(incoming.annBase) : 18;
           state.annCarry = Number(incoming.annCarry) >= 0 ? Number(incoming.annCarry) : 5;
           state.sickBase = Number(incoming.sickBase) >= 0 ? Number(incoming.sickBase) : 14;
+          state.yearQuotas = (incoming.yearQuotas && typeof incoming.yearQuotas === "object") ? incoming.yearQuotas : {};
           state.theme = incoming.theme === "midnight" ? "midnight" : "white-glass";
           state.lang = incoming.lang === "en" ? "en" : "ms";
           state.entries = cleanedEntries;
@@ -1554,7 +1759,7 @@ startDateEl.addEventListener("change", ()=>{
       endDateEl.value = startDateEl.value;
     }
   } else {
-    endDateEl.min = "2027-01-01";
+    endDateEl.min = MIN_DATE;
   }
 });
 
@@ -1574,6 +1779,11 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
   const isHalf = halfDayEl.checked;
   if(!start){ showModal(dict.errNoStart); return; }
 
+  if(start < MIN_DATE || end > MAX_DATE){
+    showModal(dict.errYearRange);
+    return;
+  }
+
   let days = 0;
   let skippedHolidays = [];
 
@@ -1584,7 +1794,7 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
       showModal(dict.errHalfWeekend);
       return;
     }
-    if(HOLIDAYS_2027[start]){
+    if(getHolidayObj(start)){
       showModal(dict.errHalfHoliday(getHolidayName(start)));
       return;
     }
@@ -1609,11 +1819,15 @@ document.getElementById("addBtn").addEventListener("click", ()=>{
     days,
     skippedHolidays
   });
+
+  const entryYear = Number(start.slice(0, 4));
+  if(YEARS.includes(entryYear)) activeYear = entryYear;
+
   save(); render();
 
   startDateEl.value = "";
   endDateEl.value = "";
-  endDateEl.min = "2027-01-01";
+  endDateEl.min = MIN_DATE;
   endDateEl.disabled = false;
   document.getElementById("noteInput").value = "";
   halfDayEl.checked = false;
