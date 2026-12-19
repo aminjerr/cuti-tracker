@@ -70,3 +70,15 @@ failure is caught, so the app still runs without them).
   fallback; assets stale-while-revalidate; new worker waits for SKIP_WAITING
   message instead of force-activating. Bump CACHE_VERSION per deployment.
 - Suggested commit: feat(panels,pwa): slide panels, edge gestures, install/update/offline UX
+
+## v2.2.0 — Brand identity & app logo
+- New "M-Rise" symbol: geometric M + amber calendar binder rings + sunrise dot.
+- Lockup MY(navy)CUTI(ocean) + tagline "Manage Your Leave, Simply." in header,
+  desktop sidebar, left drawer, right panel, install banner, empty states,
+  About, standalone splash screen, browser title/metadata.
+- Brand colours fixed across user accent themes. See BRAND.md.
+- New assets: logo.svg, logo-dark.svg, logo-symbol.svg, logo-symbol-white.svg,
+  logo-mono.svg, icon-maskable-512.png, apple-touch-icon.png, favicon.ico,
+  favicon-32/16.png, brand-preview.png. Manifest name/short_name: MYCUTI,
+  theme #0B5FFF, background #0A1F44. SW cache mycuti-v4-2.2.0.
+- Suggested commit: feat(brand): new MYCUTI logo, icons, PWA branding
