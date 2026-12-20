@@ -1,4 +1,4 @@
-# MYCUTI — Premium UI/UX Transformation
+# MYCUTI, Premium UI/UX Transformation
 
 Drop-in replacement built from the existing single-file app. No rebuild, no schema change.
 
@@ -11,7 +11,7 @@ Drop-in replacement built from the existing single-file app. No rebuild, no sche
 | `icon.svg`, `icon-192.png`, `icon-512.png` | App icons (T + clock mark). |
 
 If the repo already has `manifest.json` / `sw.js` / icons, keep yours and replace
-only `index.html` — it links `manifest.json` and registers `sw.js` (registration
+only `index.html`, it links `manifest.json` and registers `sw.js` (registration
 failure is caught, so the app still runs without them).
 
 ## Preserved exactly
@@ -20,7 +20,7 @@ failure is caught, so the app still runs without them).
 - Calculation functions unchanged byte-for-byte: `analyzeRange`, `computeTotals`,
   `isNonWorkingDay`, `datesInRange`, `getQuota`, `setQuotaField`, holiday generation
   (Federal + Selangor 2027–2031), half-day rules, cross-year splitting.
-- JSON export/import and CSV export, coffee QR modal, calendar modes, year pills.
+- JSON export/import and CSV export, calendar modes, year pills.
 
 ## New
 - Dashboard: annual balance ring + progress, sick balance bar, upcoming days,
@@ -48,7 +48,7 @@ failure is caught, so the app still runs without them).
 - Suggested commit: `feat(ui): premium dashboard, theme system, autosave, PWA shell`
 
 
-## v2.1.0 — Slide panels + advanced PWA
+## v2.1.0, Slide panels + advanced PWA
 
 - Left drawer: profile card (name + annual balance), Dashboard, Apply Leave,
   Leave Calendar, Leave History, Leave Balance, Leave Reports (print/PDF),
@@ -71,7 +71,7 @@ failure is caught, so the app still runs without them).
   message instead of force-activating. Bump CACHE_VERSION per deployment.
 - Suggested commit: feat(panels,pwa): slide panels, edge gestures, install/update/offline UX
 
-## v2.2.0 — Brand identity & app logo
+## v2.2.0, Brand identity & app logo
 - New "M-Rise" symbol: geometric M + amber calendar binder rings + sunrise dot.
 - Lockup MY(navy)CUTI(ocean) + tagline "Manage Your Leave, Simply." in header,
   desktop sidebar, left drawer, right panel, install banner, empty states,
@@ -82,3 +82,9 @@ failure is caught, so the app still runs without them).
   favicon-32/16.png, brand-preview.png. Manifest name/short_name: MYCUTI,
   theme #0B5FFF, background #0A1F44. SW cache mycuti-v4-2.2.0.
 - Suggested commit: feat(brand): new MYCUTI logo, icons, PWA branding
+
+## v2.3.1, Remove Buy Me a Coffee
+- Removed the header coffee button, the Settings coffee entry, the QR modal,
+  the Save QR action, related BM/EN text, and the embedded QR image.
+- Generic confirmation and information modals remain unchanged.
+- SW cache mycuti-v4-2.3.1.

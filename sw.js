@@ -1,7 +1,7 @@
-/* MYCUTI service worker v2.2.0 — offline app shell + safe updates.
+/* MYCUTI service worker v2.3.1, offline app shell + safe updates.
    User data lives in localStorage (mycuti_data_v1) and is never cached here.
    Bump CACHE_VERSION on every deployment that changes the shell. */
-const CACHE_VERSION = "mycuti-v4-2.2.0";
+const CACHE_VERSION = "mycuti-v4-2.3.1";
 const APP_SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
 
 self.addEventListener("install", (event) => {
