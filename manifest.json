@@ -1,12 +1,12 @@
 {
+  "id": "/cuti-tracker/",
   "name": "MYCUTI",
   "short_name": "MYCUTI",
-  "id": "./index.html",
   "description": "MYCUTI. Manage your leave, simply. Rekod dan baki cuti peribadi 2027-2031.",
   "lang": "ms",
   "dir": "ltr",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/cuti-tracker/index.html",
+  "scope": "/cuti-tracker/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0A1F44",
@@ -15,27 +15,28 @@
     "productivity",
     "utilities"
   ],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/cuti-tracker/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/cuti-tracker/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "/cuti-tracker/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon.svg",
+      "src": "/cuti-tracker/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -45,10 +46,10 @@
     {
       "name": "Dashboard",
       "short_name": "Dashboard",
-      "url": "./index.html?tab=utama",
+      "url": "/cuti-tracker/index.html?tab=utama",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "/cuti-tracker/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -57,11 +58,12 @@
       "name": "Mohon Cuti",
       "short_name": "Mohon Cuti",
       "description": "Apply for leave",
-      "url": "./index.html?tab=apply",
+      "url": "/cuti-tracker/index.html?tab=apply",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "/cuti-tracker/icon-192.png",
           "sizes": "192x192"
+          "type": "image/png"
         }
       ]
     },
@@ -69,11 +71,12 @@
       "name": "Kalendar Cuti",
       "short_name": "Kalendar",
       "description": "Leave calendar",
-      "url": "./index.html?tab=kalendar",
+      "url": "/cuti-tracker/index.html?tab=kalendar",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "/cuti-tracker/icon-192.png",
           "sizes": "192x192"
+          "type": "image/png"
         }
       ]
     },
@@ -81,11 +84,12 @@
       "name": "Sejarah Cuti",
       "short_name": "Sejarah",
       "description": "Leave history",
-      "url": "./index.html?tab=rekod",
+      "url": "/cuti-tracker/index.html?tab=rekod",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "/cuti-tracker/icon-192.png",
           "sizes": "192x192"
+          "type": "image/png"
         }
       ]
     }
