@@ -1,16 +1,14 @@
-/* MYCUTI service worker v2.3.1, offline app shell + safe updates.
+/* MYCUTI service worker v2.3.2, offline app shell + safe updates.
    User data lives in localStorage (mycuti_data_v1) and is never cached here.
    Bump CACHE_VERSION on every deployment that changes the shell. */
-const CACHE_VERSION = "mycuti-v4-2.3.1";
-const APP_SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
+const CACHE_VERSION = "mycuti-v5-2.3.2";
+const APP_SHELL = ["./", "index.html", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
 
 self.addEventListener("install", (event) => {
-  /* No skipWaiting here: a new version waits until the user taps
-     UPDATE NOW in the app, so active forms are never interrupted.
-     First install still activates immediately (no previous worker). */
   event.waitUntil(
     caches.open(CACHE_VERSION)
       .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -33,9 +31,14 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  /* Manifest: network-only. Chrome must always read the live manifest,
+     never a cached one, or PWA identity/install breaks. */
+  if (url.pathname.endsWith("/manifest.json")) {
+    event.respondWith(fetch(request));
+    return;
+  }
+
   if (request.mode === "navigate") {
-    /* Network-first for pages: fresh HTML when online,
-       cached shell (incl. ?tab= shortcuts) when offline. */
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -50,7 +53,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  /* Stale-while-revalidate for shell assets (icons, manifest). */
+  /* Stale-while-revalidate for shell assets (icons). */
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cached) => {
       const network = fetch(request)
